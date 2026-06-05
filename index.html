@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gowtham.B | Data Analyst & AI/DS Student</title>
+  <meta name="description" content="Portfolio of Gowtham.B – B.Tech AI & Data Science student, aspiring Data Analyst and Data Scientist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">GB<span class="dot"></span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certificates" class="nav-link">Certificates</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+      <canvas id="particleCanvas"></canvas>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">👋 Welcome to my Portfolio</div>
+      <h1 class="hero-title">
+        Hi, I'm <span class="gradient-text">Gowtham.B</span>
+      </h1>
+      <div class="hero-subtitle">
+        <span class="static-text">Aspiring </span>
+        <span class="typing-text" id="typingText"></span>
+        <span class="cursor">|</span>
+      </div>
+      <p class="hero-desc">B.Tech AI & Data Science • 3rd Year • Passionate about turning data into insights</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/GowthamBK-8278" target="_blank" class="social-icon" aria-label="GitHub">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank" class="social-icon" aria-label="LinkedIn">
+          <i class="fab fa-linkedin"></i>
+        </a>
+      </div>
+    </div>
+    <div class="hero-avatar-wrap">
+      <div class="avatar-ring">
+        <div class="avatar-inner">
+          <img src="assets/profile.jpg" alt="Gowtham.B" class="avatar-img" onerror="this.style.display='none';document.getElementById('avatarInitial').style.display='flex'" />
+          <div class="avatar-initial" id="avatarInitial">GB</div>
+        </div>
+      </div>
+      <div class="floating-card card-python">
+        <i class="fab fa-python"></i> Python
+      </div>
+      <div class="floating-card card-data">
+        <i class="fas fa-chart-bar"></i> Data Science
+      </div>
+      <div class="floating-card card-ai">
+        <i class="fas fa-brain"></i> AI & ML
+      </div>
+    </div>
+    <a href="#about" class="scroll-down">
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Who I Am</span>
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon-wrap"><i class="fas fa-user-graduate"></i></div>
+          <h3>Education</h3>
+          <p>B.Tech in Artificial Intelligence & Data Science – 3rd Year</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon-wrap"><i class="fas fa-bullseye"></i></div>
+          <h3>Goal</h3>
+          <p>Become a professional Data Analyst & Data Scientist</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon-wrap"><i class="fas fa-flask"></i></div>
+          <h3>Interests</h3>
+          <p>Data Analytics, Machine Learning, AI-powered solutions</p>
+        </div>
+      </div>
+      <div class="about-text-box">
+        <p>Hello, I'm <strong>Gowtham</strong>, a third-year B.Tech student specializing in <strong>Artificial Intelligence and Data Science</strong>. I am passionate about leveraging data and technology to solve real-world problems, with a strong interest in the fields of Data Analytics and Data Science.</p>
+        <p>I have a solid foundation in programming and web technologies, with proficiency in <strong>Python, SQL, HTML, CSS, and JavaScript</strong>. My technical expertise extends to data analysis and visualization, where I utilize tools such as <strong>Jupyter Notebook, Anaconda Navigator, Microsoft Excel, ChatGPT, Claude, Gemini</strong>, and other AI-powered technologies.</p>
+        <p>I am experienced with Python libraries such as <strong>NumPy, Pandas</strong>, and other data science frameworks for data manipulation, analysis, and machine learning. My goal is to build a successful career as a <strong>Data Analyst or Data Scientist</strong>, contributing to impactful projects and helping organizations make informed decisions through data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What I Know</span>
+        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
+      </div>
+      <div class="skills-dashboard">
+
+        <!-- Programming Languages with circular SVG meters -->
+        <div class="skills-group">
+          <h3 class="category-title"><i class="fas fa-code"></i> Programming Languages</h3>
+          <div class="circular-skills-grid">
+
+            <div class="circular-skill-card" style="--accent-clr:#FF0080; --percent:90">
+              <div class="skill-gauge">
+                <svg>
+                  <circle cx="50" cy="50" r="40"></circle>
+                  <circle cx="50" cy="50" r="40" class="gauge-fill"></circle>
+                </svg>
+                <div class="gauge-value">90%</div>
+              </div>
+              <div class="skill-meta">
+                <h4>Python</h4>
+                <span class="skill-level">Expert</span>
+              </div>
+            </div>
+
+            <div class="circular-skill-card" style="--accent-clr:#00D4FF; --percent:78">
+              <div class="skill-gauge">
+                <svg>
+                  <circle cx="50" cy="50" r="40"></circle>
+                  <circle cx="50" cy="50" r="40" class="gauge-fill"></circle>
+                </svg>
+                <div class="gauge-value">78%</div>
+              </div>
+              <div class="skill-meta">
+                <h4>SQL</h4>
+                <span class="skill-level">Advanced</span>
+              </div>
+            </div>
+
+            <div class="circular-skill-card" style="--accent-clr:#FF6B00; --percent:85">
+              <div class="skill-gauge">
+                <svg>
+                  <circle cx="50" cy="50" r="40"></circle>
+                  <circle cx="50" cy="50" r="40" class="gauge-fill"></circle>
+                </svg>
+                <div class="gauge-value">85%</div>
+              </div>
+              <div class="skill-meta">
+                <h4>HTML</h4>
+                <span class="skill-level">Expert</span>
+              </div>
+            </div>
+
+            <div class="circular-skill-card" style="--accent-clr:#00E676; --percent:80">
+              <div class="skill-gauge">
+                <svg>
+                  <circle cx="50" cy="50" r="40"></circle>
+                  <circle cx="50" cy="50" r="40" class="gauge-fill"></circle>
+                </svg>
+                <div class="gauge-value">80%</div>
+              </div>
+              <div class="skill-meta">
+                <h4>CSS</h4>
+                <span class="skill-level">Advanced</span>
+              </div>
+            </div>
+
+            <div class="circular-skill-card" style="--accent-clr:#F7DF1E; --percent:75">
+              <div class="skill-gauge">
+                <svg>
+                  <circle cx="50" cy="50" r="40"></circle>
+                  <circle cx="50" cy="50" r="40" class="gauge-fill"></circle>
+                </svg>
+                <div class="gauge-value">75%</div>
+              </div>
+              <div class="skill-meta">
+                <h4>JavaScript</h4>
+                <span class="skill-level">Proficient</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tools & Platforms in a structured dashboard grid -->
+        <div class="skills-group">
+          <h3 class="category-title"><i class="fas fa-tools"></i> Tools & Platforms</h3>
+          <div class="interactive-tools-grid">
+            <div class="interactive-tool-card" style="--border-clr:#FFA726">
+              <i class="fas fa-book tool-icon"></i>
+              <h4>Jupyter</h4>
+              <p>Data Exploration</p>
+            </div>
+            <div class="interactive-tool-card" style="--border-clr:#66BB6A">
+              <i class="fas fa-snake tool-icon">🐍</i>
+              <h4>Anaconda</h4>
+              <p>Environments</p>
+            </div>
+            <div class="interactive-tool-card" style="--border-clr:#42A5F5">
+              <i class="fas fa-file-excel tool-icon"></i>
+              <h4>MS Excel</h4>
+              <p>Spreadsheet Analysis</p>
+            </div>
+            <div class="interactive-tool-card" style="--border-clr:#EF5350">
+              <i class="fas fa-robot tool-icon"></i>
+              <h4>ChatGPT</h4>
+              <p>AI Productivity</p>
+            </div>
+            <div class="interactive-tool-card" style="--border-clr:#AB47BC">
+              <i class="fas fa-microchip tool-icon"></i>
+              <h4>Claude AI</h4>
+              <p>Problem Solving</p>
+            </div>
+            <div class="interactive-tool-card" style="--border-clr:#26A69A">
+              <i class="fas fa-gem tool-icon"></i>
+              <h4>Gemini</h4>
+              <p>Insight Generation</p>
+            </div>
+            <div class="interactive-tool-card" style="--border-clr:#8D6E63">
+              <i class="fab fa-github tool-icon"></i>
+              <h4>GitHub</h4>
+              <p>Collaboration</p>
+            </div>
+            <div class="interactive-tool-card" style="--border-clr:#EC407A">
+              <i class="fas fa-chart-pie tool-icon"></i>
+              <h4>Visuals</h4>
+              <p>Data Presentation</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Libraries & Frameworks -->
+        <div class="skills-group">
+          <h3 class="category-title"><i class="fas fa-layer-group"></i> Libraries & Frameworks</h3>
+          <div class="interactive-tools-grid">
+            <div class="interactive-tool-card lib-card" style="--border-clr:#7E57C2">
+              <i class="fas fa-superscript tool-icon"></i>
+              <h4>NumPy</h4>
+              <p>Scientific Computing</p>
+            </div>
+            <div class="interactive-tool-card lib-card" style="--border-clr:#26C6DA">
+              <i class="fas fa-table tool-icon"></i>
+              <h4>Pandas</h4>
+              <p>Data Wrangling</p>
+            </div>
+            <div class="interactive-tool-card lib-card" style="--border-clr:#D4E157">
+              <i class="fas fa-chart-line tool-icon"></i>
+              <h4>Matplotlib</h4>
+              <p>Data Visualization</p>
+            </div>
+            <div class="interactive-tool-card lib-card" style="--border-clr:#FF7043">
+              <i class="fas fa-brain tool-icon"></i>
+              <h4>Scikit-learn</h4>
+              <p>Machine Learning</p>
+            </div>
+            <div class="interactive-tool-card lib-card" style="--border-clr:#9CCC65">
+              <i class="fas fa-fire tool-icon"></i>
+              <h4>Seaborn</h4>
+              <p>Statistical Plots</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What I've Built</span>
+        <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
+      </div>
+      <div class="projects-grid">
+
+        <!-- E-mart -->
+        <div class="project-card">
+          <div class="project-banner project-banner-img" style="--c1:#F59E0B;--c2:#D97706">
+            <img src="assets/emart.png" alt="E-mart Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-store"></i></div><span>E-commerce Billing App</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <h3>E-mart 🛒</h3>
+            <p>A fully functional e-commerce / superstore billing web application featuring product management, customer records, cart system, invoice generation, and a clean responsive UI.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- HealthGuard AI+ -->
+        <div class="project-card">
+          <div class="project-banner project-banner-img" style="--c1:#10B981;--c2:#065F46">
+            <img src="assets/healthguard.png" alt="HealthGuard AI+ Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-heartbeat"></i></div><span>AI-Powered Health Platform</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">AI</span>
+            </div>
+            <h3>HealthGuard AI+ 🏥</h3>
+            <p>An AI-powered clinical health assistant platform featuring symptom analysis, emergency SOS with geolocation, photo diagnostics, and professional-grade medical guidance using AI APIs.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Health Predictor -->
+        <div class="project-card">
+          <div class="project-banner project-banner-img" style="--c1:#6C63FF;--c2:#4F46E5">
+            <img src="assets/healthpredictor.png" alt="Health Predictor Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-stethoscope"></i></div><span>ML Health Risk Predictor</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Python</span><span class="tag">ML</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span>
+            </div>
+            <h3>Health Predictor 🔬</h3>
+            <p>A machine learning-based health prediction system that analyzes patient data to predict health risks and conditions using classification algorithms, data preprocessing, and model evaluation.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATES ===== -->
+  <section class="section section-dark" id="certificates">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Achievements</span>
+        <h2 class="section-title">My <span class="gradient-text">Certificates</span></h2>
+        <p class="section-sub">8 authentic achievements earned through learning & competition (Click to view)</p>
+      </div>
+      <div class="cert-grid">
+
+        <!-- 1. AWS & DevOps -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/aws_devops.png')">
+          <div class="cert-badge" style="--cb:#FF9900;--ct:#fff"><i class="fab fa-aws"></i></div>
+          <div class="cert-body">
+            <h4>AWS & DevOps</h4>
+            <p>Mastermind Learning Webinar</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> May 24, 2026</span>
+          </div>
+        </div>
+
+        <!-- 2. Smart City Hackathon -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/smart_city.png')">
+          <div class="cert-badge" style="--cb:#00D4FF;--ct:#fff"><i class="fas fa-city"></i></div>
+          <div class="cert-body">
+            <h4>Smart City Hackathon</h4>
+            <p>AI Autonomous Smart Cities</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> March 2026</span>
+          </div>
+        </div>
+
+        <!-- 3. Data Analyst NoviTech -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/data_analyst_novitech.png')">
+          <div class="cert-badge" style="--cb:#4CAF50;--ct:#fff"><i class="fas fa-chart-line"></i></div>
+          <div class="cert-body">
+            <h4>Data Analyst Bootcamp</h4>
+            <p>NoviTech R&D Pvt. Ltd.</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> March 21, 2026</span>
+          </div>
+        </div>
+
+        <!-- 4. AIVORA Symposium -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/aivora_symposium.png')">
+          <div class="cert-badge" style="--cb:#FF5722;--ct:#fff"><i class="fas fa-graduation-cap"></i></div>
+          <div class="cert-body">
+            <h4>AIVORA - 2K26</h4>
+            <p>PA College of Engineering</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> March 12, 2026</span>
+          </div>
+        </div>
+
+        <!-- 5. SRISHTA Fest -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/srishta_fest.png')">
+          <div class="cert-badge" style="--cb:#9C27B0;--ct:#fff"><i class="fas fa-award"></i></div>
+          <div class="cert-body">
+            <h4>SRISHTA - 2026</h4>
+            <p>Sasurie Group Tech Fest</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Feb 26-27, 2026</span>
+          </div>
+        </div>
+
+        <!-- 6. Brainery DS Internship -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/brainery_ds_internship.png')">
+          <div class="cert-badge" style="--cb:#3F51B5;--ct:#fff"><i class="fas fa-briefcase"></i></div>
+          <div class="cert-body">
+            <h4>Data Science Internship</h4>
+            <p>Brainery Spot Technology</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Dec 16-30, 2025</span>
+          </div>
+        </div>
+
+        <!-- 7. GUVI HCL Webinar -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/guvi_hcl_webinar.png')">
+          <div class="cert-badge" style="--cb:#2196F3;--ct:#fff"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="cert-body">
+            <h4>DS & ML Webinar</h4>
+            <p>GUVI | HCL Technologies</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Feb 6, 2026</span>
+          </div>
+        </div>
+
+        <!-- 8. AI Agent Builder -->
+        <div class="cert-card" onclick="openLightbox('assets/certs/ai_agent_workshop.png')">
+          <div class="cert-badge" style="--cb:#E91E63;--ct:#fff"><i class="fas fa-robot"></i></div>
+          <div class="cert-body">
+            <h4>AI Agent Builder</h4>
+            <p>BotCampus AI Workshop</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Nov 15, 2025</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Let's Connect</span>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3>I'd love to hear from you!</h3>
+          <p>Whether you want to collaborate on a project, discuss data science, or just say hello — my inbox is always open.</p>
+          <div class="contact-links">
+            <a href="https://github.com/GowthamBK-8278" target="_blank" class="contact-card github">
+              <div class="cc-icon"><i class="fab fa-github"></i></div>
+              <div class="cc-text">
+                <span class="cc-label">GitHub</span>
+                <span class="cc-val">GowthamBK-8278</span>
+              </div>
+              <i class="fas fa-arrow-right cc-arrow"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank" class="contact-card linkedin">
+              <div class="cc-icon"><i class="fab fa-linkedin"></i></div>
+              <div class="cc-text">
+                <span class="cc-label">LinkedIn</span>
+                <span class="cc-val">B. Gowtham</span>
+              </div>
+              <i class="fas fa-arrow-right cc-arrow"></i>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="nameInput">Your Name</label>
+            <input type="text" id="nameInput" name="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="emailInput">Your Email</label>
+            <input type="email" id="emailInput" name="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="msgInput">Message</label>
+            <textarea id="msgInput" name="message" rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="sendBtn">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon.
+          </div>
+          <div class="form-error" id="formError">
+            <i class="fas fa-exclamation-circle"></i> Something went wrong. Please try again.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">GB<span class="dot">.</span></span>
+      <p>Designed & Built by <strong>Gowtham.B</strong> &copy; 2025</p>
+      <div class="footer-links">
+        <a href="https://github.com/GowthamBK-8278" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CERTIFICATE LIGHTBOX ===== -->
+  <div class="lightbox" id="certLightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Certificate" />
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
