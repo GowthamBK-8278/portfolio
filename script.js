@@ -138,12 +138,36 @@ document.querySelectorAll('.projects-grid, .cert-grid, .about-grid, .circular-sk
   });
 });
 
-// ===== CONTACT FORM — Formspree =====
-// Replace YOUR_FORM_ID below with your actual Formspree form ID
-// Sign up free at https://formspree.io → New Form → copy the ID from the endpoint
-const FORMSPREE_ID = 'xrevbdvg';
+// ===== CONTACT FORM — Netlify Forms (with FormSubmit.co local fallback) =====
+const CONTACT_EMAIL = 'gowthambk2006@gmail.com';
 
 document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  // If running via file:// protocol, fallback to standard HTML form submission to FormSubmit.co
+  // because Netlify Forms is not active locally.
+  if (window.location.protocol === 'file:') {
+    this.action = `https://formsubmit.co/${CONTACT_EMAIL}`;
+    this.method = 'POST';
+    
+    // Ensure hidden configuration fields exist for FormSubmit
+    if (!this.querySelector('input[name="_captcha"]')) {
+      const captchaInput = document.createElement('input');
+      captchaInput.type = 'hidden';
+      captchaInput.name = '_captcha';
+      captchaInput.value = 'false';
+      this.appendChild(captchaInput);
+    }
+    if (!this.querySelector('input[name="_subject"]')) {
+      const subjectInput = document.createElement('input');
+      subjectInput.type = 'hidden';
+      subjectInput.name = '_subject';
+      subjectInput.value = 'New Message from Portfolio Website';
+      this.appendChild(subjectInput);
+    }
+    
+    // Allow the form to submit naturally
+    return;
+  }
+
   e.preventDefault();
   const btn = document.getElementById('sendBtn');
   const success = document.getElementById('formSuccess');
@@ -157,10 +181,10 @@ document.getElementById('contactForm').addEventListener('submit', async function
   const formData = new FormData(this);
 
   try {
-    const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+    const res = await fetch('/', {
       method: 'POST',
-      body: formData,
-      headers: { 'Accept': 'application/json' }
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
     });
 
     if (res.ok) {
@@ -173,6 +197,7 @@ document.getElementById('contactForm').addEventListener('submit', async function
       throw new Error('Server error');
     }
   } catch (err) {
+    console.error(err);
     btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
     btn.disabled = false;
     if (error) error.classList.add('show');
