@@ -141,7 +141,7 @@ document.querySelectorAll('.projects-grid, .cert-grid, .about-grid, .circular-sk
 // ===== CONTACT FORM — Formspree =====
 // Replace YOUR_FORM_ID below with your actual Formspree form ID
 // Sign up free at https://formspree.io → New Form → copy the ID from the endpoint
-const FORMSPREE_ID = 'xzdwlrrk';
+const FORMSPREE_ID = 'xrevbdvg';
 
 document.getElementById('contactForm').addEventListener('submit', async function(e) {
   e.preventDefault();
