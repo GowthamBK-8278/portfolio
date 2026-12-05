@@ -11,6 +11,10 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- ===== GLOBAL THREE.JS GENERATIVE CANVAS ===== -->
+  <canvas id="threeCanvas" aria-hidden="true"></canvas>
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
   <!-- ===== NAVBAR ===== -->
   <nav class="navbar" id="navbar">
@@ -24,9 +28,17 @@
         <li><a href="#certificates" class="nav-link">Certificates</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-actions">
+        <a href="assets/Gowtham_B_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary nav-resume-btn" id="resumeNavBtn" title="View Resume PDF">
+          <i class="fas fa-file-alt"></i> <span>Resume</span>
+        </a>
+        <button type="button" class="btn btn-shuffle nav-shuffle-btn" id="shuffleThemeBtn" title="Switch between the 3 permanent 3D designs">
+          <i class="fas fa-dice"></i> <span>Randomize Design</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -36,10 +48,9 @@
       <div class="blob blob1"></div>
       <div class="blob blob2"></div>
       <div class="blob blob3"></div>
-      <canvas id="particleCanvas"></canvas>
     </div>
     <div class="hero-content">
-      <div class="hero-badge">👋 Welcome to my Portfolio</div>
+      <div class="hero-badge" id="themeBadge"><span class="theme-dot"></span> Welcome to my Portfolio</div>
       <h1 class="hero-title">
         Hi, I'm <span class="gradient-text">Gowtham.B</span>
       </h1>
@@ -62,13 +73,9 @@
         </a>
       </div>
     </div>
-    <div class="hero-avatar-wrap">
-      <div class="avatar-ring">
-        <div class="avatar-inner">
-          <img src="assets/profile.jpg" alt="Gowtham.B" class="avatar-img" onerror="this.style.display='none';document.getElementById('avatarInitial').style.display='flex'" />
-          <div class="avatar-initial" id="avatarInitial">GB</div>
-        </div>
-      </div>
+    <div class="hero-avatar-wrap freestyle-profile">
+      <img src="assets/profile_cutout.png" alt="Gowtham.B" class="profile-cutout-img" onerror="this.style.display='none';document.getElementById('avatarInitial').style.display='flex'" />
+      <div class="avatar-initial" id="avatarInitial">GB</div>
       <div class="floating-card card-python">
         <i class="fab fa-python"></i> Python
       </div>
@@ -349,6 +356,119 @@
           </div>
         </div>
 
+        <!-- Web Scraping -->
+        <div class="project-card extra-project is-hidden">
+          <div class="project-banner project-banner-img" style="--c1:#0EA5E9;--c2:#1D4ED8">
+            <img src="assets/web_scraping.png" alt="Web Scraping Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-database"></i></div><span>Automated Data Extraction</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Python</span><span class="tag">BeautifulSoup</span><span class="tag">Requests</span><span class="tag">Pandas</span>
+            </div>
+            <h3>Web Scraping 🕸️</h3>
+            <p>An automated web scraping pipeline that extracts structured datasets from dynamic websites, cleans raw HTML content, and exports analytics-ready CSV and Excel reports.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blood Test Analyzer -->
+        <div class="project-card extra-project is-hidden">
+          <div class="project-banner project-banner-img" style="--c1:#EF4444;--c2:#991B1B">
+            <img src="assets/blood_test_analyzer.png" alt="Blood Test Analyzer Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-tint"></i></div><span>Clinical Lab Report Insights</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Data Analysis</span><span class="tag">Healthcare</span>
+            </div>
+            <h3>Blood Test Analyzer 🩸</h3>
+            <p>A diagnostic analysis tool that evaluates complete blood count (CBC) and metabolic biomarkers against clinical reference ranges to flag abnormalities and generate clear health summaries.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hackathon Website -->
+        <div class="project-card extra-project is-hidden">
+          <div class="project-banner project-banner-img" style="--c1:#8B5CF6;--c2:#EC4899">
+            <img src="assets/hackathon_website.png" alt="Hackathon Website Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-rocket"></i></div><span>Event & Registration Portal</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">UI/UX</span>
+            </div>
+            <h3>Hackathon Website 🚀</h3>
+            <p>A modern, high-energy hackathon landing and registration platform featuring event schedules, problem tracks, countdown timers, FAQ accordions, and responsive team sign-up flows.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placement Management -->
+        <div class="project-card extra-project is-hidden">
+          <div class="project-banner project-banner-img" style="--c1:#14B8A6;--c2:#0F766E">
+            <img src="assets/placement_management.png" alt="Placement Management Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-user-tie"></i></div><span>Campus Recruitment System</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">SQL</span>
+            </div>
+            <h3>Placement Management 💼</h3>
+            <p>A centralized campus placement portal for managing student profiles, eligibility filtering, company drives, interview schedules, and placement analytics dashboards.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Portfolio -->
+        <div class="project-card extra-project is-hidden">
+          <div class="project-banner project-banner-img" style="--c1:#3B82F6;--c2:#6366F1">
+            <img src="assets/personal_portfolio.png" alt="Personal Portfolio Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-wand-magic-sparkles"></i></div><span>Interactive 3D Web Showcase</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Three.js</span>
+            </div>
+            <h3>Personal Portfolio ✨</h3>
+            <p>An interactive 3D developer portfolio powered by Three.js featuring randomized generative geometries, dynamic theme switching, circular skill gauges, and a certificate lightbox.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urban Health Care Dengue Prediction -->
+        <div class="project-card extra-project is-hidden">
+          <div class="project-banner project-banner-img" style="--c1:#F97316;--c2:#DC2626">
+            <img src="assets/dengue_prediction.png" alt="Urban Health Care Dengue Prediction Project" class="project-banner-photo" />
+            <div class="project-overlay"><div class="project-overlay-icon"><i class="fas fa-shield-virus"></i></div><span>Epidemic Risk Forecasting</span></div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">ML</span>
+            </div>
+            <h3>Urban Health Care Dengue Prediction 🦟</h3>
+            <p>A predictive analytics and machine learning model that forecasts urban dengue outbreaks using climate, rainfall, humidity, and historical public health data to aid early intervention.</p>
+            <div class="project-footer">
+              <a href="https://github.com/GowthamBK-8278" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="projects-toggle-wrap">
+        <button type="button" class="btn btn-outline projects-toggle-btn" id="toggleProjectsBtn" aria-expanded="false">
+          <i class="fas fa-layer-group"></i> View My Other Projects (6) <i class="fas fa-chevron-down toggle-arrow"></i>
+        </button>
       </div>
     </div>
   </section>
@@ -359,22 +479,42 @@
       <div class="section-header">
         <span class="section-tag">Achievements</span>
         <h2 class="section-title">My <span class="gradient-text">Certificates</span></h2>
-        <p class="section-sub">8 authentic achievements earned through learning & competition (Click to view)</p>
+        <p class="section-sub">10 authentic achievements earned through learning, internships & hackathons (Click to view)</p>
       </div>
       <div class="cert-grid">
 
-        <!-- 1. AWS & DevOps -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/aws_devops.png')">
+        <!-- 1. Data Analytics Webinar (Brand Monk Academy) -->
+        <div class="cert-card" onclick="openLightbox('certs/brandmonk_data_analytics.jpg')">
+          <div class="cert-badge" style="--cb:#EC4899;--ct:#fff"><i class="fas fa-chart-pie"></i></div>
+          <div class="cert-body">
+            <h4>Data Analytics Webinar</h4>
+            <p>Brand Monk Academy • NSDC</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Nov 11, 2026</span>
+          </div>
+        </div>
+
+        <!-- 2. HACKDAY 1.0 Appreciation -->
+        <div class="cert-card" onclick="openLightbox('certs/hackday_decodep.jpg')">
+          <div class="cert-badge" style="--cb:#F59E0B;--ct:#fff"><i class="fas fa-trophy"></i></div>
+          <div class="cert-body">
+            <h4>HACKDAY 1.0</h4>
+            <p>DECODEP × GO.HUB × Unstop</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Sep 20, 2026</span>
+          </div>
+        </div>
+
+        <!-- 3. AWS & DevOps -->
+        <div class="cert-card" onclick="openLightbox('certs/aws_devops.png')">
           <div class="cert-badge" style="--cb:#FF9900;--ct:#fff"><i class="fab fa-aws"></i></div>
           <div class="cert-body">
             <h4>AWS & DevOps</h4>
-            <p>Mastermind Learning Webinar</p>
+            <p>Mastermind Learning Solution</p>
             <span class="cert-issuer"><i class="far fa-calendar-alt"></i> May 24, 2026</span>
           </div>
         </div>
 
-        <!-- 2. Smart City Hackathon -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/smart_city.png')">
+        <!-- 4. Smart City Hackathon -->
+        <div class="cert-card" onclick="openLightbox('certs/smart_city.png')">
           <div class="cert-badge" style="--cb:#00D4FF;--ct:#fff"><i class="fas fa-city"></i></div>
           <div class="cert-body">
             <h4>Smart City Hackathon</h4>
@@ -383,8 +523,8 @@
           </div>
         </div>
 
-        <!-- 3. Data Analyst NoviTech -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/data_analyst_novitech.png')">
+        <!-- 5. Data Analyst NoviTech -->
+        <div class="cert-card" onclick="openLightbox('certs/data_analyst_novitech.png')">
           <div class="cert-badge" style="--cb:#4CAF50;--ct:#fff"><i class="fas fa-chart-line"></i></div>
           <div class="cert-body">
             <h4>Data Analyst Bootcamp</h4>
@@ -393,8 +533,8 @@
           </div>
         </div>
 
-        <!-- 4. AIVORA Symposium -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/aivora_symposium.png')">
+        <!-- 6. AIVORA Symposium -->
+        <div class="cert-card" onclick="openLightbox('certs/aivora_symposium.png')">
           <div class="cert-badge" style="--cb:#FF5722;--ct:#fff"><i class="fas fa-graduation-cap"></i></div>
           <div class="cert-body">
             <h4>AIVORA - 2K26</h4>
@@ -403,8 +543,8 @@
           </div>
         </div>
 
-        <!-- 5. SRISHTA Fest -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/srishta_fest.png')">
+        <!-- 7. SRISHTA Fest -->
+        <div class="cert-card" onclick="openLightbox('certs/srishta_fest.png')">
           <div class="cert-badge" style="--cb:#9C27B0;--ct:#fff"><i class="fas fa-award"></i></div>
           <div class="cert-body">
             <h4>SRISHTA - 2026</h4>
@@ -413,18 +553,8 @@
           </div>
         </div>
 
-        <!-- 6. Brainery DS Internship -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/brainery_ds_internship.png')">
-          <div class="cert-badge" style="--cb:#3F51B5;--ct:#fff"><i class="fas fa-briefcase"></i></div>
-          <div class="cert-body">
-            <h4>Data Science Internship</h4>
-            <p>Brainery Spot Technology</p>
-            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Dec 16-30, 2025</span>
-          </div>
-        </div>
-
-        <!-- 7. GUVI HCL Webinar -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/guvi_hcl_webinar.png')">
+        <!-- 8. GUVI HCL Webinar -->
+        <div class="cert-card" onclick="openLightbox('certs/guvi_hcl_webinar.jpg')">
           <div class="cert-badge" style="--cb:#2196F3;--ct:#fff"><i class="fas fa-chalkboard-teacher"></i></div>
           <div class="cert-body">
             <h4>DS & ML Webinar</h4>
@@ -433,8 +563,18 @@
           </div>
         </div>
 
-        <!-- 8. AI Agent Builder -->
-        <div class="cert-card" onclick="openLightbox('assets/certs/ai_agent_workshop.png')">
+        <!-- 9. Brainery DS Internship -->
+        <div class="cert-card" onclick="openLightbox('certs/brainery_ds_internship.png')">
+          <div class="cert-badge" style="--cb:#3F51B5;--ct:#fff"><i class="fas fa-briefcase"></i></div>
+          <div class="cert-body">
+            <h4>Data Science Internship</h4>
+            <p>Brainery Spot Technology</p>
+            <span class="cert-issuer"><i class="far fa-calendar-alt"></i> Dec 16-30, 2025</span>
+          </div>
+        </div>
+
+        <!-- 10. AI Agent Builder -->
+        <div class="cert-card" onclick="openLightbox('certs/ai_agent_workshop.jpg')">
           <div class="cert-badge" style="--cb:#E91E63;--ct:#fff"><i class="fas fa-robot"></i></div>
           <div class="cert-body">
             <h4>AI Agent Builder</h4>
@@ -477,8 +617,7 @@
             </a>
           </div>
         </div>
-        <form class="contact-form" id="contactForm" name="contact" data-netlify="true">
-          <input type="hidden" name="form-name" value="contact" />
+        <form class="contact-form" id="contactForm">
           <div class="form-group">
             <label for="nameInput">Your Name</label>
             <input type="text" id="nameInput" name="name" placeholder="John Doe" required />
@@ -513,6 +652,7 @@
       <div class="footer-links">
         <a href="https://github.com/GowthamBK-8278" target="_blank"><i class="fab fa-github"></i></a>
         <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a href="admin.html" title="Admin Panel" aria-label="Admin Panel"><i class="fas fa-sliders-h"></i></a>
       </div>
     </div>
   </footer>
@@ -524,6 +664,9 @@
   </div>
 
 
+  <!-- Three.js (global script compatible with both http/https and file://) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
