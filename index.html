@@ -588,18 +588,35 @@
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
+  <!-- ===== CONTACT / ENQUIRY ===== -->
   <section class="section" id="contact">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Let's Connect</span>
+        <span class="section-tag">Enquiry &amp; Connect</span>
         <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <p class="section-sub">Have a project, internship opportunity, or analytics idea? Send an enquiry below.</p>
       </div>
       <div class="contact-wrap">
         <div class="contact-info">
-          <h3>I'd love to hear from you!</h3>
-          <p>Whether you want to collaborate on a project, discuss data science, or just say hello — my inbox is always open.</p>
+          <h3>Let's work together!</h3>
+          <p>Whether you want to collaborate on a Data Science / ML project, discuss an internship or job opportunity, or build a modern web application — send me an enquiry or reach out directly.</p>
           <div class="contact-links">
+            <a href="mailto:gowthambk2006@gmail.com" class="contact-card email" id="contactEmailCard">
+              <div class="cc-icon"><i class="fas fa-envelope"></i></div>
+              <div class="cc-text">
+                <span class="cc-label">Email</span>
+                <span class="cc-val" id="contactEmailDisplay">gowthambk2006@gmail.com</span>
+              </div>
+              <i class="fas fa-arrow-right cc-arrow"></i>
+            </a>
+            <a href="tel:+919514068278" class="contact-card phone">
+              <div class="cc-icon"><i class="fas fa-phone-alt"></i></div>
+              <div class="cc-text">
+                <span class="cc-label">Phone / WhatsApp</span>
+                <span class="cc-val">+91 95140 68278</span>
+              </div>
+              <i class="fas fa-arrow-right cc-arrow"></i>
+            </a>
             <a href="https://github.com/GowthamBK-8278" target="_blank" class="contact-card github">
               <div class="cc-icon"><i class="fab fa-github"></i></div>
               <div class="cc-text">
@@ -619,26 +636,45 @@
           </div>
         </div>
         <form class="contact-form" id="contactForm">
-          <div class="form-group">
-            <label for="nameInput">Your Name</label>
-            <input type="text" id="nameInput" name="name" placeholder="John Doe" required />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nameInput">Your Name</label>
+              <input type="text" id="nameInput" name="name" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="emailInput">Your Email</label>
+              <input type="email" id="emailInput" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phoneInput">Phone / WhatsApp (Optional)</label>
+              <input type="tel" id="phoneInput" name="phone" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label for="enquiryType">Enquiry Type</label>
+              <select id="enquiryType" name="enquiry_type" required>
+                <option value="Project Collaboration">Project Collaboration</option>
+                <option value="Internship / Job Opportunity">Internship / Job Opportunity</option>
+                <option value="Data Analytics / ML Consulting">Data Analytics / ML Consulting</option>
+                <option value="Web Development">Web Development</option>
+                <option value="General Enquiry">General Enquiry</option>
+              </select>
+            </div>
           </div>
           <div class="form-group">
-            <label for="emailInput">Your Email</label>
-            <input type="email" id="emailInput" name="email" placeholder="john@example.com" required />
-          </div>
-          <div class="form-group">
-            <label for="msgInput">Message</label>
-            <textarea id="msgInput" name="message" rows="4" placeholder="Write your message..." required></textarea>
+            <label for="msgInput">Enquiry Details</label>
+            <textarea id="msgInput" name="message" rows="4" placeholder="Tell me about your project, role, timeline, or question..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary" id="sendBtn">
-            <i class="fas fa-paper-plane"></i> Send Message
+            <i class="fas fa-paper-plane"></i> Send Enquiry
           </button>
           <div class="form-success" id="formSuccess">
-            <i class="fas fa-check-circle"></i> Message sent! I'll get back to you soon.
+            <i class="fas fa-check-circle"></i> Enquiry submitted! Thank you for reaching out — I'll get back to you soon.
           </div>
           <div class="form-error" id="formError">
-            <i class="fas fa-exclamation-circle"></i> Something went wrong. Please try again.
+            <i class="fas fa-exclamation-circle"></i>
+            <span>Could not send automatically. <a href="mailto:gowthambk2006@gmail.com" id="mailtoFallbackLink" class="mailto-fallback">Click here to send via Email App</a>.</span>
           </div>
         </form>
       </div>

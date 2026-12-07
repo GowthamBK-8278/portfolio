@@ -559,9 +559,13 @@ body {
 .contact-info p { color: var(--text-muted); margin-bottom: 28px; line-height: 1.8; }
 .contact-links { display: flex; flex-direction: column; gap: 14px; }
 .contact-card { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 16px; text-decoration: none; color: var(--text); transition: all 0.3s; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+.contact-card.email { background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.28); }
+.contact-card.phone { background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.28); }
 .contact-card.github { background: rgba(255,255,255,0.04); }
 .contact-card.linkedin { background: rgba(0,119,181,0.12); border-color: rgba(0,119,181,0.3); }
 .contact-card:hover { transform: translateX(6px); }
+.contact-card.email:hover { background: rgba(139, 92, 246, 0.22); border-color: var(--primary-light); }
+.contact-card.phone:hover { background: rgba(16, 185, 129, 0.22); border-color: var(--accent2); }
 .contact-card.github:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
 .contact-card.linkedin:hover { background: rgba(0,119,181,0.25); border-color: rgba(0,119,181,0.6); }
 .cc-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.08); display: grid; place-items: center; font-size: 1.3rem; }
@@ -570,15 +574,18 @@ body {
 .cc-val { font-weight: 600; font-size: 0.95rem; }
 .cc-arrow { color: var(--text-muted); }
 
-.contact-form { background: var(--card-bg); backdrop-filter: blur(14px); border: 1px solid var(--card-border); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 20px; }
+.contact-form { background: var(--card-bg); backdrop-filter: blur(14px); border: 1px solid var(--card-border); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .form-group { display: flex; flex-direction: column; gap: 8px; }
 .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
-.form-group input, .form-group textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.95rem; transition: border-color 0.3s; resize: none; outline: none; }
-.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); background: rgba(255,255,255,0.08); }
+.form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px 16px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.95rem; transition: border-color 0.3s; resize: none; outline: none; width: 100%; }
+.form-group select option { background: #0c1224; color: #f0f4ff; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); background: rgba(255,255,255,0.08); }
 .form-success { display: none; color: #4ADE80; font-size: 0.9rem; font-weight: 600; align-items: center; gap: 8px; }
 .form-success.show { display: flex; }
 .form-error { display: none; color: #FF6B6B; font-size: 0.9rem; font-weight: 600; align-items: center; gap: 8px; }
 .form-error.show { display: flex; }
+.mailto-fallback { color: var(--accent); text-decoration: underline; }
 
 /* ===== FOOTER ===== */
 .footer { background: rgba(12, 18, 36, 0.9); border-top: 1px solid var(--card-border); padding: 28px 0; }
@@ -606,7 +613,7 @@ body {
   .hero-avatar-wrap { width: 260px; margin-right: 0; }
   .profile-cutout-img { max-height: 360px; }
   .floating-card { display: none; }
-  .contact-wrap { grid-template-columns: 1fr; }
+  .contact-wrap, .form-row { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(6,8,20,0.97); flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
@@ -671,7 +678,7 @@ body {
 }
 
 @media (pointer: fine) {
-  html, body, a, button, [onclick],
+  html, body, a, button, select, [onclick],
   .project-card, .cert-card, .circular-skill-card, .interactive-tool-card, .about-card, .lightbox, .lightbox-close {
     cursor: none !important;
   }

@@ -119,6 +119,12 @@ function escAttr(str) {
   }
 
   if (contact) {
+    if (contact.email) {
+      const emailCard = document.getElementById('contactEmailCard');
+      const emailDisp = document.getElementById('contactEmailDisplay');
+      if (emailCard) emailCard.href = `mailto:${contact.email}`;
+      if (emailDisp) emailDisp.textContent = contact.email;
+    }
     if (contact.githubUrl) {
       document.querySelectorAll('a[href*="github.com"]').forEach(a => { a.href = contact.githubUrl; });
     }
@@ -756,10 +762,32 @@ if (toggleProjectsBtn) {
   });
 }
 
-// ===== CONTACT FORM — FormSubmit.co =====
+// ===== CONTACT / ENQUIRY FORM — FormSubmit.co + Admin Inbox =====
 const CONTACT_EMAIL = (ADMIN_CFG && ADMIN_CFG.contact && ADMIN_CFG.contact.email) ? ADMIN_CFG.contact.email : 'gowthambk2006@gmail.com';
+const ENQUIRIES_STORAGE_KEY = 'portfolio_enquiries_v1';
+
+function saveEnquiryToLocalInbox(data) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(ENQUIRIES_STORAGE_KEY) || '[]');
+    existing.unshift({
+      id: Date.now(),
+      name: data.name || '',
+      email: data.email || '',
+      phone: data.phone || '',
+      enquiryType: data.enquiry_type || 'General Enquiry',
+      message: data.message || '',
+      createdAt: new Date().toISOString(),
+      status: 'new'
+    });
+    localStorage.setItem(ENQUIRIES_STORAGE_KEY, JSON.stringify(existing));
+  } catch (err) {}
+}
 
 document.getElementById('contactForm').addEventListener('submit', async function(e) {
+  const formData = new FormData(this);
+  const data = Object.fromEntries(formData.entries());
+  saveEnquiryToLocalInbox(data);
+
   if (window.location.protocol === 'file:') {
     this.action = `https://formsubmit.co/${CONTACT_EMAIL}`;
     this.method = 'POST';
@@ -775,7 +803,7 @@ document.getElementById('contactForm').addEventListener('submit', async function
       const subjectInput = document.createElement('input');
       subjectInput.type = 'hidden';
       subjectInput.name = '_subject';
-      subjectInput.value = 'New Message from Portfolio Website';
+      subjectInput.value = `Portfolio Enquiry: ${data.enquiry_type || 'General'} from ${data.name || 'Visitor'}`;
       this.appendChild(subjectInput);
     }
 
@@ -786,16 +814,23 @@ document.getElementById('contactForm').addEventListener('submit', async function
   const btn = document.getElementById('sendBtn');
   const success = document.getElementById('formSuccess');
   const error = document.getElementById('formError');
+  const mailtoLink = document.getElementById('mailtoFallbackLink');
+
+  if (mailtoLink) {
+    const subject = encodeURIComponent(`[Portfolio Enquiry - ${data.enquiry_type || 'General'}] from ${data.name}`);
+    const body = encodeURIComponent(
+      `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || 'N/A'}\nEnquiry Type: ${data.enquiry_type || 'General'}\n\nMessage:\n${data.message}`
+    );
+    mailtoLink.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  }
 
   btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
   btn.disabled = true;
   success.classList.remove('show');
   error && error.classList.remove('show');
 
-  const formData = new FormData(this);
-  const data = Object.fromEntries(formData.entries());
   data['_captcha'] = 'false';
-  data['_subject'] = 'New Message from Portfolio Website';
+  data['_subject'] = `Portfolio Enquiry: ${data.enquiry_type || 'General'} from ${data.name || 'Visitor'}`;
 
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
@@ -809,8 +844,8 @@ document.getElementById('contactForm').addEventListener('submit', async function
 
     const result = await res.json();
 
-    if (res.ok && result.success === 'true') {
-      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    if (res.ok && (result.success === 'true' || result.success === true)) {
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Enquiry';
       btn.disabled = false;
       success.classList.add('show');
       this.reset();
@@ -820,7 +855,7 @@ document.getElementById('contactForm').addEventListener('submit', async function
     }
   } catch (err) {
     console.error(err);
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Enquiry';
     btn.disabled = false;
     if (error) error.classList.add('show');
   }

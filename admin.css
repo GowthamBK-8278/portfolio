@@ -284,6 +284,50 @@ body {
 .pill-extra { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border: 1px solid rgba(148, 163, 184, 0.25); }
 .mgr-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); gap: 8px; }
 
+.nav-badge {
+  margin-left: auto;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.enquiries-list { display: flex; flex-direction: column; gap: 14px; }
+.enquiry-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.enquiry-card.is-new { border-left: 4px solid var(--accent); background: rgba(56, 189, 248, 0.05); }
+.enquiry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.enquiry-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-muted); align-items: center; }
+.enquiry-msg { font-size: 0.9rem; color: var(--text); white-space: pre-wrap; line-height: 1.65; }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.92rem; }
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 0.7rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
+  background: var(--primary); color: #fff;
+}
+.enquiries-list { display: flex; flex-direction: column; gap: 14px; }
+.enquiry-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.enquiry-card.is-new { border-left: 4px solid var(--accent); background: rgba(56, 189, 248, 0.05); }
+.enquiry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.enquiry-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--text-muted); }
+.enquiry-msg { font-size: 0.9rem; color: var(--text); line-height: 1.65; white-space: pre-wrap; }
+.enquiry-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }
+.empty-state { text-align: center; padding: 36px 20px; color: var(--text-muted); font-size: 0.92rem; }
+
 /* ===== MODAL ===== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 500;

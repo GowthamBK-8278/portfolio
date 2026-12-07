@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'portfolio_admin_data_v1';
 const PASS_KEY = 'portfolio_admin_pass_v1';
 const SESSION_KEY = 'portfolio_admin_unlocked_v1';
+const ENQUIRIES_KEY = 'portfolio_enquiries_v1';
 
 const DEFAULT_DATA = {
   hero: {
@@ -261,6 +262,7 @@ const tabTitles = {
   skills: 'Skills & Tools',
   projects: 'Projects Manager',
   certificates: 'Certificates Manager',
+  enquiries: 'Enquiries Inbox',
   contact: 'Contact & Settings'
 };
 
@@ -425,12 +427,89 @@ function renderCertificates() {
   `).join('');
 }
 
+function renderEnquiries() {
+  const wrap = document.getElementById('enquiriesList');
+  const badge = document.getElementById('unreadEnquiryBadge');
+  let enquiries = [];
+  try {
+    enquiries = JSON.parse(localStorage.getItem(ENQUIRIES_KEY) || '[]');
+  } catch (e) {}
+
+  const unreadCount = enquiries.filter(e => e.status === 'new').length;
+  if (badge) {
+    badge.textContent = unreadCount;
+    badge.classList.toggle('hidden', unreadCount === 0);
+  }
+  if (!wrap) return;
+
+  if (enquiries.length === 0) {
+    wrap.innerHTML = '<div class="empty-state"><i class="fas fa-inbox" style="font-size:2rem;margin-bottom:10px;display:block;opacity:0.5;"></i>No visitor enquiries recorded in this browser yet.</div>';
+    return;
+  }
+
+  wrap.innerHTML = enquiries.map((item, i) => {
+    const when = item.createdAt ? new Date(item.createdAt).toLocaleString() : 'Just now';
+    const mailSubj = encodeURIComponent(`Re: ${item.enquiryType || 'Portfolio Enquiry'}`);
+    return `
+      <div class="enquiry-card ${item.status === 'new' ? 'is-new' : ''}">
+        <div class="enquiry-head">
+          <div>
+            <h4>${escapeHtml(item.name)} <span class="pill ${item.status === 'new' ? 'pill-main' : 'pill-extra'}">${item.status === 'new' ? 'New' : 'Read'}</span></h4>
+            <div class="enquiry-meta">
+              <span><i class="fas fa-envelope"></i> ${escapeHtml(item.email)}</span>
+              ${item.phone ? `<span><i class="fas fa-phone"></i> ${escapeHtml(item.phone)}</span>` : ''}
+              <span><i class="fas fa-tag"></i> ${escapeHtml(item.enquiryType || 'General')}</span>
+              <span><i class="far fa-clock"></i> ${escapeHtml(when)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="enquiry-msg">${escapeHtml(item.message)}</div>
+        <div class="enquiry-actions">
+          <a href="mailto:${escapeAttr(item.email)}?subject=${mailSubj}" class="btn btn-sm btn-primary"><i class="fas fa-reply"></i> Reply by Email</a>
+          ${item.status === 'new' ? `<button type="button" class="btn btn-sm btn-outline" onclick="markEnquiryRead(${i})"><i class="fas fa-check"></i> Mark Read</button>` : ''}
+          <button type="button" class="btn btn-sm btn-danger-ghost" onclick="deleteEnquiry(${i})"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.markEnquiryRead = (index) => {
+  try {
+    const list = JSON.parse(localStorage.getItem(ENQUIRIES_KEY) || '[]');
+    if (list[index]) list[index].status = 'read';
+    localStorage.setItem(ENQUIRIES_KEY, JSON.stringify(list));
+    renderEnquiries();
+  } catch (e) {}
+};
+
+window.deleteEnquiry = (index) => {
+  try {
+    const list = JSON.parse(localStorage.getItem(ENQUIRIES_KEY) || '[]');
+    list.splice(index, 1);
+    localStorage.setItem(ENQUIRIES_KEY, JSON.stringify(list));
+    renderEnquiries();
+    showToast('Enquiry deleted.');
+  } catch (e) {}
+};
+
+const clearEnquiriesBtn = document.getElementById('clearEnquiriesBtn');
+if (clearEnquiriesBtn) {
+  clearEnquiriesBtn.addEventListener('click', () => {
+    if (!confirm('Clear all saved visitor enquiries?')) return;
+    localStorage.removeItem(ENQUIRIES_KEY);
+    renderEnquiries();
+    showToast('All enquiries cleared.');
+  });
+}
+
 function renderAll() {
   updateStats();
   populateForms();
   renderSkillsLists();
   renderProjects();
   renderCertificates();
+  renderEnquiries();
 }
 
 // ===== MODAL HELPERS =====
