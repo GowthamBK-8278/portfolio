@@ -225,11 +225,11 @@ body {
   position: relative;
   z-index: 1;
   flex-shrink: 0;
-  width: 370px;
+  width: 365px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  margin-right: 12px;
+  margin-right: 56px;
 }
 .profile-cutout-img {
   position: relative;
@@ -592,7 +592,7 @@ body {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
   .hero { padding: 100px 32px 60px; }
-  .hero-avatar-wrap { width: 300px; }
+  .hero-avatar-wrap { width: 300px; margin-right: 24px; }
   .profile-cutout-img { max-height: 410px; }
   .nav-shuffle-btn span { display: none; }
   .nav-shuffle-btn { padding: 8px 12px; }
