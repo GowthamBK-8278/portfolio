@@ -842,7 +842,9 @@ document.getElementById('contactForm').addEventListener('submit', async function
       body: JSON.stringify(data)
     });
 
-    const result = await res.json();
+    const rawText = await res.text();
+    let result = {};
+    try { result = JSON.parse(rawText); } catch (_) {}
 
     if (res.ok && (result.success === 'true' || result.success === true)) {
       btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Enquiry';
@@ -851,13 +853,22 @@ document.getElementById('contactForm').addEventListener('submit', async function
       this.reset();
       setTimeout(() => success.classList.remove('show'), 5000);
     } else {
-      throw new Error(result.message || 'Server error');
+      throw new Error(result.message || `FormSubmit returned status ${res.status}`);
     }
   } catch (err) {
-    console.error(err);
+    console.error('Enquiry send error:', err);
     btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Enquiry';
     btn.disabled = false;
-    if (error) error.classList.add('show');
+    if (error) {
+      const reason = (err && err.message) ? err.message : 'Network or FormSubmit error';
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const note = isLocal
+        ? `Saved locally in Admin Inbox. FormSubmit email delivery requires live hosting or activation (${reason}).`
+        : `Saved locally in Admin Inbox. Email service notice: ${reason}.`;
+      const href = mailtoLink ? mailtoLink.href : `mailto:${CONTACT_EMAIL}`;
+      error.innerHTML = `<i class="fas fa-info-circle"></i> <span>${escHtml(note)} <a href="${escAttr(href)}" class="mailto-fallback">Open Email App</a></span>`;
+      error.classList.add('show');
+    }
   }
 });
 
