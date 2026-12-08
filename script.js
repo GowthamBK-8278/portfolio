@@ -14,24 +14,93 @@ function escAttr(str) {
   return escHtml(str).replace(/"/g, '&quot;');
 }
 
+function setSectionHeader(secSelector, tagText, prefixText, accentText) {
+  const sec = document.querySelector(secSelector);
+  if (!sec) return;
+  const tagEl = sec.querySelector('.section-tag');
+  const titleEl = sec.querySelector('.section-title');
+  if (tagEl && tagText) tagEl.textContent = tagText;
+  if (titleEl && (prefixText !== undefined || accentText)) {
+    titleEl.innerHTML = `${escHtml(prefixText ?? '')}<span class="gradient-text">${escHtml(accentText || '')}</span>`;
+  }
+}
+
 (function applyAdminOverrides() {
   if (!ADMIN_CFG) return;
-  const { hero, about, skills, projects, certificates, contact } = ADMIN_CFG;
+  const { site, hero, about, skills, projects, projectsMeta, certificates, certsMeta, contact } = ADMIN_CFG;
+
+  if (site) {
+    if (site.pageTitle) document.title = site.pageTitle;
+    if (site.logoText) {
+      const navLogo = document.querySelector('.nav-logo');
+      const footerLogo = document.querySelector('.footer-logo');
+      if (navLogo) navLogo.innerHTML = `${escHtml(site.logoText)}<span class="dot"></span>`;
+      if (footerLogo) footerLogo.innerHTML = `${escHtml(site.logoText)}<span class="dot">.</span>`;
+      const avInit = document.getElementById('avatarInitial');
+      if (avInit) avInit.textContent = site.logoText;
+    }
+    if (Array.isArray(site.navLabels) && site.navLabels.length === 6) {
+      document.querySelectorAll('#navLinks .nav-link').forEach((link, idx) => {
+        if (site.navLabels[idx]) link.textContent = site.navLabels[idx];
+      });
+    }
+    if (site.footerText) {
+      const fp = document.querySelector('.footer-inner p');
+      if (fp) fp.textContent = site.footerText;
+    }
+  }
 
   if (hero) {
-    const nameEl = document.querySelector('.hero-title .gradient-text');
-    if (nameEl && hero.name) nameEl.textContent = hero.name;
+    const heroTitle = document.querySelector('.hero-title');
+    if (heroTitle && (hero.greetingPrefix !== undefined || hero.name)) {
+      heroTitle.innerHTML = `${escHtml(hero.greetingPrefix ?? "Hi, I'm ")}<span class="gradient-text">${escHtml(hero.name || 'Gowtham.B')}</span>`;
+    }
+    const staticText = document.querySelector('.hero-subtitle .static-text');
+    if (staticText && hero.typingStatic !== undefined) staticText.textContent = hero.typingStatic;
     const descEl = document.querySelector('.hero-desc');
     if (descEl && hero.desc) descEl.textContent = hero.desc;
+    const primaryBtn = document.querySelector('.hero-btns .btn-primary');
+    if (primaryBtn && hero.primaryBtnText) primaryBtn.textContent = hero.primaryBtnText;
+    const secondaryBtn = document.querySelector('.hero-btns .btn-outline');
+    if (secondaryBtn && hero.secondaryBtnText) secondaryBtn.textContent = hero.secondaryBtnText;
     const resumeBtn = document.getElementById('resumeNavBtn');
-    if (resumeBtn && hero.resumePath) resumeBtn.setAttribute('href', hero.resumePath);
+    if (resumeBtn) {
+      if (hero.resumePath) resumeBtn.setAttribute('href', hero.resumePath);
+      const rSpan = resumeBtn.querySelector('span');
+      if (rSpan && hero.resumeBtnText) rSpan.textContent = hero.resumeBtnText;
+    }
+    const shuffleSpan = document.querySelector('#shuffleThemeBtn span');
+    if (shuffleSpan && hero.shuffleBtnText) shuffleSpan.textContent = hero.shuffleBtnText;
+    const profileImg = document.querySelector('.profile-cutout-img');
+    if (profileImg && hero.profileImage) profileImg.src = hero.profileImage;
+    if (Array.isArray(hero.floatingCards)) {
+      const fCards = document.querySelectorAll('.hero-avatar-wrap .floating-card');
+      hero.floatingCards.forEach((fc, idx) => {
+        if (fCards[idx] && fc) {
+          fCards[idx].innerHTML = `<i class="${escAttr(fc.icon || 'fas fa-star')}"></i> ${escHtml(fc.text || '')}`;
+        }
+      });
+    }
   }
 
   if (about) {
-    const aboutPs = document.querySelectorAll('.about-card p');
-    if (aboutPs[0] && about.education) aboutPs[0].textContent = about.education;
-    if (aboutPs[1] && about.goal) aboutPs[1].textContent = about.goal;
-    if (aboutPs[2] && about.interests) aboutPs[2].textContent = about.interests;
+    setSectionHeader('#about', about.sectionTag, about.sectionTitlePrefix, about.sectionTitleAccent);
+    const aboutCards = document.querySelectorAll('.about-card');
+    const cardCfg = [
+      { title: about.eduTitle, icon: about.eduIcon, text: about.education },
+      { title: about.goalTitle, icon: about.goalIcon, text: about.goal },
+      { title: about.interestsTitle, icon: about.interestsIcon, text: about.interests }
+    ];
+    cardCfg.forEach((cfg, idx) => {
+      const card = aboutCards[idx];
+      if (!card) return;
+      const iconEl = card.querySelector('.about-icon-wrap i');
+      const h3El = card.querySelector('h3');
+      const pEl = card.querySelector('p');
+      if (iconEl && cfg.icon) iconEl.className = cfg.icon;
+      if (h3El && cfg.title) h3El.textContent = cfg.title;
+      if (pEl && cfg.text) pEl.textContent = cfg.text;
+    });
     const bioPs = document.querySelectorAll('.about-text-box p');
     if (bioPs[0] && about.p1) bioPs[0].textContent = about.p1;
     if (bioPs[1] && about.p2) bioPs[1].textContent = about.p2;
@@ -39,6 +108,12 @@ function escAttr(str) {
   }
 
   if (skills) {
+    setSectionHeader('#skills', skills.sectionTag, skills.sectionTitlePrefix, skills.sectionTitleAccent);
+    const catTitles = document.querySelectorAll('#skills .category-title');
+    if (catTitles[0] && skills.langTitle) catTitles[0].innerHTML = `<i class="fas fa-code"></i> ${escHtml(skills.langTitle)}`;
+    if (catTitles[1] && skills.toolsTitle) catTitles[1].innerHTML = `<i class="fas fa-tools"></i> ${escHtml(skills.toolsTitle)}`;
+    if (catTitles[2] && skills.libsTitle) catTitles[2].innerHTML = `<i class="fas fa-layer-group"></i> ${escHtml(skills.libsTitle)}`;
+
     const langGrid = document.querySelector('.circular-skills-grid');
     if (langGrid && Array.isArray(skills.languages)) {
       langGrid.innerHTML = skills.languages.map(l => `
@@ -68,9 +143,15 @@ function escAttr(str) {
     }
   }
 
+  if (projectsMeta) {
+    setSectionHeader('#projects', projectsMeta.sectionTag, projectsMeta.sectionTitlePrefix, projectsMeta.sectionTitleAccent);
+  }
+
   if (Array.isArray(projects)) {
     const projGrid = document.querySelector('.projects-grid');
     const toggleBtn = document.getElementById('toggleProjectsBtn');
+    const codeLabel = (projectsMeta && projectsMeta.codeBtnText) ? projectsMeta.codeBtnText : 'View Code';
+    const moreLabel = (projectsMeta && projectsMeta.showMoreText) ? projectsMeta.showMoreText : 'View My Other Projects';
     if (projGrid) {
       projGrid.innerHTML = projects.map(p => {
         const extraClass = p.featured ? '' : ' extra-project is-hidden';
@@ -87,7 +168,7 @@ function escAttr(str) {
               <div class="project-tags">${(p.tags || []).map(tag => `<span class="tag">${escHtml(tag)}</span>`).join('')}</div>
               <h3>${escHtml(p.title)}</h3>
               <p>${escHtml(p.desc)}</p>
-              <div class="project-footer"><a href="${escAttr(p.url)}" target="_blank" class="project-link"><i class="fab fa-github"></i> View Code</a></div>
+              <div class="project-footer"><a href="${escAttr(p.url)}" target="_blank" class="project-link"><i class="fab fa-github"></i> ${escHtml(codeLabel)}</a></div>
             </div>
           </div>
         `;
@@ -95,9 +176,13 @@ function escAttr(str) {
       const extraCount = projects.filter(p => !p.featured).length;
       if (toggleBtn) {
         toggleBtn.style.display = extraCount > 0 ? 'inline-flex' : 'none';
-        toggleBtn.innerHTML = `<i class="fas fa-layer-group"></i> View My Other Projects (${extraCount}) <i class="fas fa-chevron-down toggle-arrow"></i>`;
+        toggleBtn.innerHTML = `<i class="fas fa-layer-group"></i> ${escHtml(moreLabel)} (${extraCount}) <i class="fas fa-chevron-down toggle-arrow"></i>`;
       }
     }
+  }
+
+  if (certsMeta) {
+    setSectionHeader('#certificates', certsMeta.sectionTag, certsMeta.sectionTitlePrefix, certsMeta.sectionTitleAccent);
   }
 
   if (Array.isArray(certificates)) {
@@ -115,21 +200,56 @@ function escAttr(str) {
       `).join('');
     }
     const certSub = document.querySelector('#certificates .section-sub');
-    if (certSub) certSub.textContent = `${certificates.length} authentic achievements earned through learning, internships & hackathons (Click to view)`;
+    if (certSub) {
+      const tpl = (certsMeta && certsMeta.subtitleTemplate)
+        ? certsMeta.subtitleTemplate
+        : '{count} authentic achievements earned through learning, internships & hackathons (Click to view)';
+      certSub.textContent = tpl.replace('{count}', String(certificates.length));
+    }
   }
 
   if (contact) {
+    setSectionHeader('#contact', contact.sectionTag, contact.sectionTitlePrefix, contact.sectionTitleAccent);
+    const contactSubEl = document.querySelector('#contact .section-sub');
+    if (contactSubEl && contact.sectionSub) contactSubEl.textContent = contact.sectionSub;
+    const contactH3 = document.querySelector('.contact-info h3');
+    if (contactH3 && contact.heading) contactH3.textContent = contact.heading;
+    const contactP = document.querySelector('.contact-info p');
+    if (contactP && contact.intro) contactP.textContent = contact.intro;
+
     if (contact.email) {
       const emailCard = document.getElementById('contactEmailCard');
       const emailDisp = document.getElementById('contactEmailDisplay');
       if (emailCard) emailCard.href = `mailto:${contact.email}`;
       if (emailDisp) emailDisp.textContent = contact.email;
     }
+    if (contact.phone) {
+      const phoneCard = document.querySelector('.contact-card.phone');
+      const phoneVal = phoneCard && phoneCard.querySelector('.cc-val');
+      if (phoneCard) phoneCard.href = `tel:${contact.phone.replace(/[^+\d]/g, '')}`;
+      if (phoneVal) phoneVal.textContent = contact.phone;
+    }
     if (contact.githubUrl) {
       document.querySelectorAll('a[href*="github.com"]').forEach(a => { a.href = contact.githubUrl; });
     }
+    if (contact.githubHandle) {
+      const ghVal = document.querySelector('.contact-card.github .cc-val');
+      if (ghVal) ghVal.textContent = contact.githubHandle;
+    }
     if (contact.linkedinUrl) {
       document.querySelectorAll('a[href*="linkedin.com"]').forEach(a => { a.href = contact.linkedinUrl; });
+    }
+    if (contact.linkedinName) {
+      const liVal = document.querySelector('.contact-card.linkedin .cc-val');
+      if (liVal) liVal.textContent = contact.linkedinName;
+    }
+    const eqSelect = document.getElementById('enquiryType');
+    if (eqSelect && Array.isArray(contact.enquiryTypes) && contact.enquiryTypes.length) {
+      eqSelect.innerHTML = contact.enquiryTypes.map(t => `<option value="${escAttr(t)}">${escHtml(t)}</option>`).join('');
+    }
+    const sendBtn = document.getElementById('sendBtn');
+    if (sendBtn && contact.submitBtnText) {
+      sendBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${escHtml(contact.submitBtnText)}`;
     }
   }
 })();
@@ -734,6 +854,9 @@ if (toggleProjectsBtn) {
   let showingAllProjects = false;
   const extraProjects = document.querySelectorAll('.extra-project');
 
+  const moreTxt = (ADMIN_CFG && ADMIN_CFG.projectsMeta && ADMIN_CFG.projectsMeta.showMoreText) ? ADMIN_CFG.projectsMeta.showMoreText : 'View My Other Projects';
+  const lessTxt = (ADMIN_CFG && ADMIN_CFG.projectsMeta && ADMIN_CFG.projectsMeta.showLessText) ? ADMIN_CFG.projectsMeta.showLessText : 'Show Fewer Projects';
+
   toggleProjectsBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     showingAllProjects = !showingAllProjects;
@@ -749,13 +872,13 @@ if (toggleProjectsBtn) {
         void card.offsetWidth;
         card.classList.add('reveal-pop');
       });
-      toggleProjectsBtn.innerHTML = '<i class="fas fa-chevron-up toggle-arrow"></i> Show Fewer Projects';
+      toggleProjectsBtn.innerHTML = `<i class="fas fa-chevron-up toggle-arrow"></i> ${escHtml(lessTxt)}`;
     } else {
       extraProjects.forEach((card) => {
         card.classList.remove('reveal-pop');
         card.classList.add('is-hidden');
       });
-      toggleProjectsBtn.innerHTML = `<i class="fas fa-layer-group"></i> View My Other Projects (${extraProjects.length}) <i class="fas fa-chevron-down toggle-arrow"></i>`;
+      toggleProjectsBtn.innerHTML = `<i class="fas fa-layer-group"></i> ${escHtml(moreTxt)} (${extraProjects.length}) <i class="fas fa-chevron-down toggle-arrow"></i>`;
       const projectsSec = document.getElementById('projects');
       if (projectsSec) projectsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -847,7 +970,8 @@ document.getElementById('contactForm').addEventListener('submit', async function
     try { result = JSON.parse(rawText); } catch (_) {}
 
     if (res.ok && (result.success === 'true' || result.success === true)) {
-      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Enquiry';
+      const btnTxt = (ADMIN_CFG && ADMIN_CFG.contact && ADMIN_CFG.contact.submitBtnText) ? ADMIN_CFG.contact.submitBtnText : 'Send Enquiry';
+      btn.innerHTML = `<i class="fas fa-paper-plane"></i> ${escHtml(btnTxt)}`;
       btn.disabled = false;
       success.classList.add('show');
       this.reset();
@@ -857,7 +981,8 @@ document.getElementById('contactForm').addEventListener('submit', async function
     }
   } catch (err) {
     console.error('Enquiry send error:', err);
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Enquiry';
+    const btnTxt = (ADMIN_CFG && ADMIN_CFG.contact && ADMIN_CFG.contact.submitBtnText) ? ADMIN_CFG.contact.submitBtnText : 'Send Enquiry';
+    btn.innerHTML = `<i class="fas fa-paper-plane"></i> ${escHtml(btnTxt)}`;
     btn.disabled = false;
     if (error) {
       const reason = (err && err.message) ? err.message : 'Network or FormSubmit error';

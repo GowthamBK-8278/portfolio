@@ -176,8 +176,34 @@
       <!-- ===== TAB: HERO & 3D THEME ===== -->
       <section class="tab-panel" id="tab-hero">
         <div class="admin-card">
-          <h3><i class="fas fa-id-card"></i> Hero Identity &amp; 3D Appearance</h3>
+          <h3><i class="fas fa-globe"></i> Site Brand, Navigation &amp; Footer</h3>
           <div class="form-grid">
+            <div class="field-group">
+              <label for="sitePageTitle">Browser Tab Title</label>
+              <input type="text" id="sitePageTitle" placeholder="Gowtham.B | Data Analyst & AI/DS Student" />
+            </div>
+            <div class="field-group">
+              <label for="siteLogoText">Brand Logo / Initials</label>
+              <input type="text" id="siteLogoText" placeholder="GB" />
+            </div>
+            <div class="field-group full-col">
+              <label for="siteNavLabels">Top Navbar Links (6 comma-separated)</label>
+              <input type="text" id="siteNavLabels" placeholder="Home, About, Skills, Projects, Certificates, Contact" />
+            </div>
+            <div class="field-group full-col">
+              <label for="siteFooterText">Footer Text</label>
+              <input type="text" id="siteFooterText" placeholder="Designed & Built by Gowtham.B © 2025" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3><i class="fas fa-id-card"></i> Hero Identity, Buttons &amp; 3D Appearance</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="heroGreetingPrefix">Greeting Prefix</label>
+              <input type="text" id="heroGreetingPrefix" placeholder="Hi, I'm " />
+            </div>
             <div class="field-group">
               <label for="heroName">Display Name</label>
               <input type="text" id="heroName" placeholder="Gowtham.B" />
@@ -186,6 +212,10 @@
               <label for="heroBadgePrefix">Hero Badge Prefix</label>
               <input type="text" id="heroBadgePrefix" placeholder="Welcome to my Portfolio" />
             </div>
+            <div class="field-group">
+              <label for="heroTypingStatic">Typing Prefix</label>
+              <input type="text" id="heroTypingStatic" placeholder="Aspiring " />
+            </div>
             <div class="field-group full-col">
               <label for="heroDesc">Hero Tagline</label>
               <input type="text" id="heroDesc" placeholder="B.Tech AI & Data Science • 3rd Year • Passionate about turning data into insights" />
@@ -193,6 +223,22 @@
             <div class="field-group full-col">
               <label for="heroRoles">Typing Roles (comma-separated)</label>
               <input type="text" id="heroRoles" placeholder="Data Analyst, Data Scientist, AI Enthusiast, Problem Solver" />
+            </div>
+            <div class="field-group">
+              <label for="heroPrimaryBtn">Primary Hero Button Label</label>
+              <input type="text" id="heroPrimaryBtn" placeholder="View My Work" />
+            </div>
+            <div class="field-group">
+              <label for="heroSecondaryBtn">Secondary Hero Button Label</label>
+              <input type="text" id="heroSecondaryBtn" placeholder="Get In Touch" />
+            </div>
+            <div class="field-group">
+              <label for="heroResumeBtnText">Top Resume Button Label</label>
+              <input type="text" id="heroResumeBtnText" placeholder="Resume" />
+            </div>
+            <div class="field-group">
+              <label for="heroShuffleBtnText">Top Theme Switcher Label</label>
+              <input type="text" id="heroShuffleBtnText" placeholder="Randomize Design" />
             </div>
             <div class="field-group">
               <label for="defaultTheme">Default 3D Design Theme</label>
@@ -204,8 +250,54 @@
               </select>
             </div>
             <div class="field-group">
-              <label for="resumePath">Resume PDF Path / URL</label>
-              <input type="text" id="resumePath" placeholder="assets/Gowtham_B_Resume.pdf" />
+              <label for="resumePath">Resume PDF Path / Data URL</label>
+              <div class="inline-row">
+                <input type="text" id="resumePath" placeholder="assets/Gowtham_B_Resume.pdf" />
+                <label class="btn btn-outline btn-sm file-btn" title="Upload new Resume PDF">
+                  <i class="fas fa-upload"></i>
+                  <input type="file" id="resumeFileInput" accept="application/pdf" hidden />
+                </label>
+              </div>
+            </div>
+            <div class="field-group full-col">
+              <label for="profileImage">Profile Photo Path / Data URL</label>
+              <div class="inline-row">
+                <input type="text" id="profileImage" placeholder="assets/profile_cutout.png" />
+                <label class="btn btn-outline btn-sm file-btn" title="Upload new Profile Image">
+                  <i class="fas fa-image"></i> Upload Photo
+                  <input type="file" id="profileImageFile" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3><i class="fas fa-tags"></i> Profile Floating Skill Badges</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="fc1Text">Badge 1 Text</label>
+              <input type="text" id="fc1Text" placeholder="Python" />
+            </div>
+            <div class="field-group">
+              <label for="fc1Icon">Badge 1 Icon Class</label>
+              <input type="text" id="fc1Icon" placeholder="fab fa-python" />
+            </div>
+            <div class="field-group">
+              <label for="fc2Text">Badge 2 Text</label>
+              <input type="text" id="fc2Text" placeholder="Data Science" />
+            </div>
+            <div class="field-group">
+              <label for="fc2Icon">Badge 2 Icon Class</label>
+              <input type="text" id="fc2Icon" placeholder="fas fa-chart-bar" />
+            </div>
+            <div class="field-group">
+              <label for="fc3Text">Badge 3 Text</label>
+              <input type="text" id="fc3Text" placeholder="AI & ML" />
+            </div>
+            <div class="field-group">
+              <label for="fc3Icon">Badge 3 Icon Class</label>
+              <input type="text" id="fc3Icon" placeholder="fas fa-brain" />
             </div>
           </div>
         </div>
@@ -214,18 +306,60 @@
       <!-- ===== TAB: ABOUT ===== -->
       <section class="tab-panel" id="tab-about">
         <div class="admin-card">
+          <h3><i class="fas fa-heading"></i> About Section Header</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="aboutSectionTag">Section Tag</label>
+              <input type="text" id="aboutSectionTag" placeholder="Who I Am" />
+            </div>
+            <div class="field-group">
+              <label for="aboutTitlePrefix">Title Prefix</label>
+              <input type="text" id="aboutTitlePrefix" placeholder="About " />
+            </div>
+            <div class="field-group">
+              <label for="aboutTitleAccent">Title Highlight</label>
+              <input type="text" id="aboutTitleAccent" placeholder="Me" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
           <h3><i class="fas fa-address-card"></i> About Highlight Cards &amp; Bio</h3>
           <div class="form-grid">
             <div class="field-group">
-              <label for="aboutEdu">Education Card Text</label>
+              <label for="aboutEduTitle">Card 1 Title</label>
+              <input type="text" id="aboutEduTitle" placeholder="Education" />
+            </div>
+            <div class="field-group">
+              <label for="aboutEduIcon">Card 1 Icon Class</label>
+              <input type="text" id="aboutEduIcon" placeholder="fas fa-user-graduate" />
+            </div>
+            <div class="field-group full-col">
+              <label for="aboutEdu">Card 1 Description</label>
               <input type="text" id="aboutEdu" />
             </div>
             <div class="field-group">
-              <label for="aboutGoal">Goal Card Text</label>
-              <input type="text" id="aboutGoal" />
+              <label for="aboutGoalTitle">Card 2 Title</label>
+              <input type="text" id="aboutGoalTitle" placeholder="Goal" />
+            </div>
+            <div class="field-group">
+              <label for="aboutGoalIcon">Card 2 Icon Class</label>
+              <input type="text" id="aboutGoalIcon" placeholder="fas fa-bullseye" />
             </div>
             <div class="field-group full-col">
-              <label for="aboutInterests">Interests Card Text</label>
+              <label for="aboutGoal">Card 2 Description</label>
+              <input type="text" id="aboutGoal" />
+            </div>
+            <div class="field-group">
+              <label for="aboutInterestsTitle">Card 3 Title</label>
+              <input type="text" id="aboutInterestsTitle" placeholder="Interests" />
+            </div>
+            <div class="field-group">
+              <label for="aboutInterestsIcon">Card 3 Icon Class</label>
+              <input type="text" id="aboutInterestsIcon" placeholder="fas fa-flask" />
+            </div>
+            <div class="field-group full-col">
+              <label for="aboutInterests">Card 3 Description</label>
               <input type="text" id="aboutInterests" />
             </div>
             <div class="field-group full-col">
@@ -246,6 +380,36 @@
 
       <!-- ===== TAB: SKILLS ===== -->
       <section class="tab-panel" id="tab-skills">
+        <div class="admin-card">
+          <h3><i class="fas fa-heading"></i> Skills Headings</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="skillsSectionTag">Section Tag</label>
+              <input type="text" id="skillsSectionTag" placeholder="What I Know" />
+            </div>
+            <div class="field-group">
+              <label for="skillsTitlePrefix">Title Prefix</label>
+              <input type="text" id="skillsTitlePrefix" placeholder="My " />
+            </div>
+            <div class="field-group">
+              <label for="skillsTitleAccent">Title Highlight</label>
+              <input type="text" id="skillsTitleAccent" placeholder="Skills" />
+            </div>
+            <div class="field-group">
+              <label for="skillsLangTitle">Group 1 Heading</label>
+              <input type="text" id="skillsLangTitle" placeholder="Programming Languages" />
+            </div>
+            <div class="field-group">
+              <label for="skillsToolsTitle">Group 2 Heading</label>
+              <input type="text" id="skillsToolsTitle" placeholder="Tools & Platforms" />
+            </div>
+            <div class="field-group">
+              <label for="skillsLibsTitle">Group 3 Heading</label>
+              <input type="text" id="skillsLibsTitle" placeholder="Libraries & Frameworks" />
+            </div>
+          </div>
+        </div>
+
         <div class="admin-card">
           <div class="card-head-row">
             <h3><i class="fas fa-code"></i> Programming Languages (Circular 3D Gauges)</h3>
@@ -274,6 +438,32 @@
       <!-- ===== TAB: PROJECTS ===== -->
       <section class="tab-panel" id="tab-projects">
         <div class="admin-card">
+          <h3><i class="fas fa-heading"></i> Projects Section Labels</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="projSectionTag">Section Tag</label>
+              <input type="text" id="projSectionTag" placeholder="What I've Built" />
+            </div>
+            <div class="field-group">
+              <label for="projTitlePrefix">Title Prefix</label>
+              <input type="text" id="projTitlePrefix" placeholder="My " />
+            </div>
+            <div class="field-group">
+              <label for="projTitleAccent">Title Highlight</label>
+              <input type="text" id="projTitleAccent" placeholder="Projects" />
+            </div>
+            <div class="field-group">
+              <label for="projCodeBtnText">Card Link Label</label>
+              <input type="text" id="projCodeBtnText" placeholder="View Code" />
+            </div>
+            <div class="field-group full-col">
+              <label for="projShowMoreText">Expand Button Label</label>
+              <input type="text" id="projShowMoreText" placeholder="View My Other Projects" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
           <div class="card-head-row">
             <div>
               <h3><i class="fas fa-folder-open"></i> Manage Projects</h3>
@@ -288,10 +478,32 @@
       <!-- ===== TAB: CERTIFICATES ===== -->
       <section class="tab-panel" id="tab-certificates">
         <div class="admin-card">
+          <h3><i class="fas fa-heading"></i> Certificates Section Labels</h3>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="certSectionTag">Section Tag</label>
+              <input type="text" id="certSectionTag" placeholder="Achievements" />
+            </div>
+            <div class="field-group">
+              <label for="certTitlePrefix">Title Prefix</label>
+              <input type="text" id="certTitlePrefix" placeholder="My " />
+            </div>
+            <div class="field-group">
+              <label for="certTitleAccent">Title Highlight</label>
+              <input type="text" id="certTitleAccent" placeholder="Certificates" />
+            </div>
+            <div class="field-group full-col">
+              <label for="certSubtitleTpl">Subtitle Template (use <code>{count}</code> for total)</label>
+              <input type="text" id="certSubtitleTpl" placeholder="{count} authentic achievements earned through learning, internships & hackathons (Click to view)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
           <div class="card-head-row">
             <div>
               <h3><i class="fas fa-certificate"></i> Manage Certificates</h3>
-              <p class="muted-desc">Add, update, or remove certificates. You can enter a file path (e.g. <code>certs/my_cert.png</code>) or upload an image preview.</p>
+              <p class="muted-desc">Add, update, reorder, or remove certificates. Enter a file path (e.g. <code>certs/my_cert.png</code>) or upload an image preview.</p>
             </div>
             <button type="button" class="btn btn-sm btn-primary" id="addCertBtn"><i class="fas fa-plus"></i> Add Certificate</button>
           </div>
@@ -317,19 +529,63 @@
       <section class="tab-panel" id="tab-contact">
         <div class="panel-grid-2">
           <div class="admin-card">
-            <h3><i class="fas fa-address-book"></i> Contact &amp; Social Links</h3>
-            <div class="form-grid single-col">
+            <h3><i class="fas fa-address-book"></i> Contact, Enquiry Form &amp; Socials</h3>
+            <div class="form-grid">
               <div class="field-group">
-                <label for="contactEmail">FormSubmit Receiver Email</label>
+                <label for="contactSectionTag">Section Tag</label>
+                <input type="text" id="contactSectionTag" placeholder="Enquiry & Connect" />
+              </div>
+              <div class="field-group">
+                <label for="contactTitlePrefix">Title Prefix</label>
+                <input type="text" id="contactTitlePrefix" placeholder="Get In " />
+              </div>
+              <div class="field-group">
+                <label for="contactTitleAccent">Title Highlight</label>
+                <input type="text" id="contactTitleAccent" placeholder="Touch" />
+              </div>
+              <div class="field-group">
+                <label for="contactHeading">Left Info Heading</label>
+                <input type="text" id="contactHeading" placeholder="Let's work together!" />
+              </div>
+              <div class="field-group full-col">
+                <label for="contactSectionSub">Section Subtitle</label>
+                <input type="text" id="contactSectionSub" />
+              </div>
+              <div class="field-group full-col">
+                <label for="contactIntro">Left Intro Paragraph</label>
+                <textarea id="contactIntro" rows="2"></textarea>
+              </div>
+              <div class="field-group">
+                <label for="contactEmail">Receiver Email</label>
                 <input type="email" id="contactEmail" />
+              </div>
+              <div class="field-group">
+                <label for="contactPhone">Phone / WhatsApp</label>
+                <input type="text" id="contactPhone" placeholder="+91 95140 68278" />
+              </div>
+              <div class="field-group">
+                <label for="githubHandle">GitHub Handle Label</label>
+                <input type="text" id="githubHandle" placeholder="GowthamBK-8278" />
               </div>
               <div class="field-group">
                 <label for="githubUrl">GitHub Profile URL</label>
                 <input type="url" id="githubUrl" />
               </div>
               <div class="field-group">
+                <label for="linkedinName">LinkedIn Display Name</label>
+                <input type="text" id="linkedinName" placeholder="B. Gowtham" />
+              </div>
+              <div class="field-group">
                 <label for="linkedinUrl">LinkedIn Profile URL</label>
                 <input type="url" id="linkedinUrl" />
+              </div>
+              <div class="field-group full-col">
+                <label for="enquiryTypes">Enquiry Form Types (comma-separated)</label>
+                <input type="text" id="enquiryTypes" placeholder="Project Collaboration, Internship / Job Opportunity, Data Analytics / ML Consulting, Web Development, General Enquiry" />
+              </div>
+              <div class="field-group full-col">
+                <label for="contactSubmitText">Enquiry Submit Button Text</label>
+                <input type="text" id="contactSubmitText" placeholder="Send Enquiry" />
               </div>
             </div>
           </div>

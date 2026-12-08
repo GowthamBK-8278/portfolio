@@ -4,23 +4,56 @@ const SESSION_KEY = 'portfolio_admin_unlocked_v1';
 const ENQUIRIES_KEY = 'portfolio_enquiries_v1';
 
 const DEFAULT_DATA = {
+  site: {
+    pageTitle: 'Gowtham.B | Data Analyst & AI/DS Student',
+    logoText: 'GB',
+    navLabels: ['Home', 'About', 'Skills', 'Projects', 'Certificates', 'Contact'],
+    footerText: 'Designed & Built by Gowtham.B © 2025'
+  },
   hero: {
+    greetingPrefix: "Hi, I'm ",
     name: 'Gowtham.B',
     badgePrefix: 'Welcome to my Portfolio',
+    typingStatic: 'Aspiring ',
     desc: 'B.Tech AI & Data Science • 3rd Year • Passionate about turning data into insights',
     roles: ['Data Analyst', 'Data Scientist', 'AI Enthusiast', 'Problem Solver'],
+    primaryBtnText: 'View My Work',
+    secondaryBtnText: 'Get In Touch',
+    resumeBtnText: 'Resume',
+    shuffleBtnText: 'Randomize Design',
     defaultTheme: 'random',
-    resumePath: 'assets/Gowtham_B_Resume.pdf'
+    resumePath: 'assets/Gowtham_B_Resume.pdf',
+    profileImage: 'assets/profile_cutout.png',
+    floatingCards: [
+      { icon: 'fab fa-python', text: 'Python' },
+      { icon: 'fas fa-chart-bar', text: 'Data Science' },
+      { icon: 'fas fa-brain', text: 'AI & ML' }
+    ]
   },
   about: {
+    sectionTag: 'Who I Am',
+    sectionTitlePrefix: 'About ',
+    sectionTitleAccent: 'Me',
+    eduTitle: 'Education',
+    eduIcon: 'fas fa-user-graduate',
     education: 'B.Tech in Artificial Intelligence & Data Science – 3rd Year',
+    goalTitle: 'Goal',
+    goalIcon: 'fas fa-bullseye',
     goal: 'Become a professional Data Analyst & Data Scientist',
+    interestsTitle: 'Interests',
+    interestsIcon: 'fas fa-flask',
     interests: 'Data Analytics, Machine Learning, AI-powered solutions',
     p1: "Hello, I'm Gowtham, a third-year B.Tech student specializing in Artificial Intelligence and Data Science. I am passionate about leveraging data and technology to solve real-world problems, with a strong interest in the fields of Data Analytics and Data Science.",
     p2: "I have a solid foundation in programming and web technologies, with proficiency in Python, SQL, HTML, CSS, and JavaScript. My technical expertise extends to data analysis and visualization, where I utilize tools such as Jupyter Notebook, Anaconda Navigator, Microsoft Excel, ChatGPT, Claude, Gemini, and other AI-powered technologies.",
     p3: "I am experienced with Python libraries such as NumPy, Pandas, and other data science frameworks for data manipulation, analysis, and machine learning. My goal is to build a successful career as a Data Analyst or Data Scientist, contributing to impactful projects and helping organizations make informed decisions through data."
   },
   skills: {
+    sectionTag: 'What I Know',
+    sectionTitlePrefix: 'My ',
+    sectionTitleAccent: 'Skills',
+    langTitle: 'Programming Languages',
+    toolsTitle: 'Tools & Platforms',
+    libsTitle: 'Libraries & Frameworks',
     languages: [
       { name: 'Python', percent: 90, level: 'Expert', color: '#FF0080' },
       { name: 'SQL', percent: 78, level: 'Advanced', color: '#00D4FF' },
@@ -45,6 +78,13 @@ const DEFAULT_DATA = {
       { name: 'Scikit-learn', desc: 'Machine Learning', icon: 'fas fa-brain', color: '#FF7043' },
       { name: 'Seaborn', desc: 'Statistical Plots', icon: 'fas fa-fire', color: '#9CCC65' }
     ]
+  },
+  projectsMeta: {
+    sectionTag: "What I've Built",
+    sectionTitlePrefix: 'My ',
+    sectionTitleAccent: 'Projects',
+    codeBtnText: 'View Code',
+    showMoreText: 'View My Other Projects'
   },
   projects: [
     {
@@ -168,10 +208,33 @@ const DEFAULT_DATA = {
     { title: 'Data Science Internship', issuer: 'Brainery Spot Technology', date: 'Dec 16-30, 2025', image: 'certs/brainery_ds_internship.png', icon: 'fas fa-briefcase', color: '#3F51B5' },
     { title: 'AI Agent Builder', issuer: 'BotCampus AI Workshop', date: 'Nov 15, 2025', image: 'certs/ai_agent_workshop.jpg', icon: 'fas fa-robot', color: '#E91E63' }
   ],
+  certsMeta: {
+    sectionTag: 'Achievements',
+    sectionTitlePrefix: 'My ',
+    sectionTitleAccent: 'Certificates',
+    subtitleTemplate: '{count} authentic achievements earned through learning, internships & hackathons (Click to view)'
+  },
   contact: {
+    sectionTag: 'Enquiry & Connect',
+    sectionTitlePrefix: 'Get In ',
+    sectionTitleAccent: 'Touch',
+    sectionSub: 'Have a project, internship opportunity, or analytics idea? Send an enquiry below.',
+    heading: "Let's work together!",
+    intro: 'Whether you want to collaborate on a Data Science / ML project, discuss an internship or job opportunity, or build a modern web application — send me an enquiry or reach out directly.',
     email: 'gowthambk2006@gmail.com',
+    phone: '+91 95140 68278',
+    githubHandle: 'GowthamBK-8278',
     githubUrl: 'https://github.com/GowthamBK-8278',
-    linkedinUrl: 'https://www.linkedin.com/in/b-gowtham-76a63a379/'
+    linkedinName: 'B. Gowtham',
+    linkedinUrl: 'https://www.linkedin.com/in/b-gowtham-76a63a379/',
+    enquiryTypes: [
+      'Project Collaboration',
+      'Internship / Job Opportunity',
+      'Data Analytics / ML Consulting',
+      'Web Development',
+      'General Enquiry'
+    ],
+    submitBtnText: 'Send Enquiry'
   }
 };
 
@@ -187,9 +250,12 @@ function loadState() {
     return {
       ...cloneDefaults(),
       ...parsed,
+      site: { ...DEFAULT_DATA.site, ...(parsed.site || {}) },
       hero: { ...DEFAULT_DATA.hero, ...(parsed.hero || {}) },
       about: { ...DEFAULT_DATA.about, ...(parsed.about || {}) },
       skills: { ...DEFAULT_DATA.skills, ...(parsed.skills || {}) },
+      projectsMeta: { ...DEFAULT_DATA.projectsMeta, ...(parsed.projectsMeta || {}) },
+      certsMeta: { ...DEFAULT_DATA.certsMeta, ...(parsed.certsMeta || {}) },
       contact: { ...DEFAULT_DATA.contact, ...(parsed.contact || {}) }
     };
   } catch (err) {
@@ -296,44 +362,157 @@ function updateStats() {
 }
 
 function populateForms() {
-  document.getElementById('heroName').value = state.hero.name;
-  document.getElementById('heroBadgePrefix').value = state.hero.badgePrefix;
-  document.getElementById('heroDesc').value = state.hero.desc;
-  document.getElementById('heroRoles').value = state.hero.roles.join(', ');
+  document.getElementById('sitePageTitle').value = state.site.pageTitle || '';
+  document.getElementById('siteLogoText').value = state.site.logoText || '';
+  document.getElementById('siteNavLabels').value = (state.site.navLabels || []).join(', ');
+  document.getElementById('siteFooterText').value = state.site.footerText || '';
+
+  document.getElementById('heroGreetingPrefix').value = state.hero.greetingPrefix || '';
+  document.getElementById('heroName').value = state.hero.name || '';
+  document.getElementById('heroBadgePrefix').value = state.hero.badgePrefix || '';
+  document.getElementById('heroTypingStatic').value = state.hero.typingStatic || '';
+  document.getElementById('heroDesc').value = state.hero.desc || '';
+  document.getElementById('heroRoles').value = (state.hero.roles || []).join(', ');
+  document.getElementById('heroPrimaryBtn').value = state.hero.primaryBtnText || '';
+  document.getElementById('heroSecondaryBtn').value = state.hero.secondaryBtnText || '';
+  document.getElementById('heroResumeBtnText').value = state.hero.resumeBtnText || '';
+  document.getElementById('heroShuffleBtnText').value = state.hero.shuffleBtnText || '';
   document.getElementById('defaultTheme').value = state.hero.defaultTheme || 'random';
-  document.getElementById('resumePath').value = state.hero.resumePath;
+  document.getElementById('resumePath').value = state.hero.resumePath || '';
+  document.getElementById('profileImage').value = state.hero.profileImage || '';
+  const fc = state.hero.floatingCards || DEFAULT_DATA.hero.floatingCards;
+  document.getElementById('fc1Text').value = (fc[0] && fc[0].text) || '';
+  document.getElementById('fc1Icon').value = (fc[0] && fc[0].icon) || '';
+  document.getElementById('fc2Text').value = (fc[1] && fc[1].text) || '';
+  document.getElementById('fc2Icon').value = (fc[1] && fc[1].icon) || '';
+  document.getElementById('fc3Text').value = (fc[2] && fc[2].text) || '';
+  document.getElementById('fc3Icon').value = (fc[2] && fc[2].icon) || '';
 
-  document.getElementById('aboutEdu').value = state.about.education;
-  document.getElementById('aboutGoal').value = state.about.goal;
-  document.getElementById('aboutInterests').value = state.about.interests;
-  document.getElementById('aboutP1').value = state.about.p1;
-  document.getElementById('aboutP2').value = state.about.p2;
-  document.getElementById('aboutP3').value = state.about.p3;
+  document.getElementById('aboutSectionTag').value = state.about.sectionTag || '';
+  document.getElementById('aboutTitlePrefix').value = state.about.sectionTitlePrefix || '';
+  document.getElementById('aboutTitleAccent').value = state.about.sectionTitleAccent || '';
+  document.getElementById('aboutEduTitle').value = state.about.eduTitle || '';
+  document.getElementById('aboutEduIcon').value = state.about.eduIcon || '';
+  document.getElementById('aboutEdu').value = state.about.education || '';
+  document.getElementById('aboutGoalTitle').value = state.about.goalTitle || '';
+  document.getElementById('aboutGoalIcon').value = state.about.goalIcon || '';
+  document.getElementById('aboutGoal').value = state.about.goal || '';
+  document.getElementById('aboutInterestsTitle').value = state.about.interestsTitle || '';
+  document.getElementById('aboutInterestsIcon').value = state.about.interestsIcon || '';
+  document.getElementById('aboutInterests').value = state.about.interests || '';
+  document.getElementById('aboutP1').value = state.about.p1 || '';
+  document.getElementById('aboutP2').value = state.about.p2 || '';
+  document.getElementById('aboutP3').value = state.about.p3 || '';
 
-  document.getElementById('contactEmail').value = state.contact.email;
-  document.getElementById('githubUrl').value = state.contact.githubUrl;
-  document.getElementById('linkedinUrl').value = state.contact.linkedinUrl;
+  document.getElementById('skillsSectionTag').value = state.skills.sectionTag || '';
+  document.getElementById('skillsTitlePrefix').value = state.skills.sectionTitlePrefix || '';
+  document.getElementById('skillsTitleAccent').value = state.skills.sectionTitleAccent || '';
+  document.getElementById('skillsLangTitle').value = state.skills.langTitle || '';
+  document.getElementById('skillsToolsTitle').value = state.skills.toolsTitle || '';
+  document.getElementById('skillsLibsTitle').value = state.skills.libsTitle || '';
+
+  document.getElementById('projSectionTag').value = state.projectsMeta.sectionTag || '';
+  document.getElementById('projTitlePrefix').value = state.projectsMeta.sectionTitlePrefix || '';
+  document.getElementById('projTitleAccent').value = state.projectsMeta.sectionTitleAccent || '';
+  document.getElementById('projCodeBtnText').value = state.projectsMeta.codeBtnText || '';
+  document.getElementById('projShowMoreText').value = state.projectsMeta.showMoreText || '';
+
+  document.getElementById('certSectionTag').value = state.certsMeta.sectionTag || '';
+  document.getElementById('certTitlePrefix').value = state.certsMeta.sectionTitlePrefix || '';
+  document.getElementById('certTitleAccent').value = state.certsMeta.sectionTitleAccent || '';
+  document.getElementById('certSubtitleTpl').value = state.certsMeta.subtitleTemplate || '';
+
+  document.getElementById('contactSectionTag').value = state.contact.sectionTag || '';
+  document.getElementById('contactTitlePrefix').value = state.contact.sectionTitlePrefix || '';
+  document.getElementById('contactTitleAccent').value = state.contact.sectionTitleAccent || '';
+  document.getElementById('contactSectionSub').value = state.contact.sectionSub || '';
+  document.getElementById('contactHeading').value = state.contact.heading || '';
+  document.getElementById('contactIntro').value = state.contact.intro || '';
+  document.getElementById('contactEmail').value = state.contact.email || '';
+  document.getElementById('contactPhone').value = state.contact.phone || '';
+  document.getElementById('githubHandle').value = state.contact.githubHandle || '';
+  document.getElementById('githubUrl').value = state.contact.githubUrl || '';
+  document.getElementById('linkedinName').value = state.contact.linkedinName || '';
+  document.getElementById('linkedinUrl').value = state.contact.linkedinUrl || '';
+  document.getElementById('enquiryTypes').value = (state.contact.enquiryTypes || []).join(', ');
+  document.getElementById('contactSubmitText').value = state.contact.submitBtnText || '';
 }
 
 function collectFormValues() {
+  state.site.pageTitle = document.getElementById('sitePageTitle').value.trim() || DEFAULT_DATA.site.pageTitle;
+  state.site.logoText = document.getElementById('siteLogoText').value.trim() || 'GB';
+  const navParsed = document.getElementById('siteNavLabels').value.split(',').map(s => s.trim()).filter(Boolean);
+  if (navParsed.length === 6) state.site.navLabels = navParsed;
+  state.site.footerText = document.getElementById('siteFooterText').value.trim() || DEFAULT_DATA.site.footerText;
+
+  state.hero.greetingPrefix = document.getElementById('heroGreetingPrefix').value;
   state.hero.name = document.getElementById('heroName').value.trim() || 'Gowtham.B';
   state.hero.badgePrefix = document.getElementById('heroBadgePrefix').value.trim() || 'Welcome to my Portfolio';
+  state.hero.typingStatic = document.getElementById('heroTypingStatic').value;
   state.hero.desc = document.getElementById('heroDesc').value.trim();
   state.hero.roles = document.getElementById('heroRoles').value.split(',').map(s => s.trim()).filter(Boolean);
   if (state.hero.roles.length === 0) state.hero.roles = ['Data Analyst'];
+  state.hero.primaryBtnText = document.getElementById('heroPrimaryBtn').value.trim() || 'View My Work';
+  state.hero.secondaryBtnText = document.getElementById('heroSecondaryBtn').value.trim() || 'Get In Touch';
+  state.hero.resumeBtnText = document.getElementById('heroResumeBtnText').value.trim() || 'Resume';
+  state.hero.shuffleBtnText = document.getElementById('heroShuffleBtnText').value.trim() || 'Randomize Design';
   state.hero.defaultTheme = document.getElementById('defaultTheme').value;
   state.hero.resumePath = document.getElementById('resumePath').value.trim() || 'assets/Gowtham_B_Resume.pdf';
+  state.hero.profileImage = document.getElementById('profileImage').value.trim() || 'assets/profile_cutout.png';
+  state.hero.floatingCards = [
+    { text: document.getElementById('fc1Text').value.trim() || 'Python', icon: document.getElementById('fc1Icon').value.trim() || 'fab fa-python' },
+    { text: document.getElementById('fc2Text').value.trim() || 'Data Science', icon: document.getElementById('fc2Icon').value.trim() || 'fas fa-chart-bar' },
+    { text: document.getElementById('fc3Text').value.trim() || 'AI & ML', icon: document.getElementById('fc3Icon').value.trim() || 'fas fa-brain' }
+  ];
 
+  state.about.sectionTag = document.getElementById('aboutSectionTag').value.trim();
+  state.about.sectionTitlePrefix = document.getElementById('aboutTitlePrefix').value;
+  state.about.sectionTitleAccent = document.getElementById('aboutTitleAccent').value.trim();
+  state.about.eduTitle = document.getElementById('aboutEduTitle').value.trim();
+  state.about.eduIcon = document.getElementById('aboutEduIcon').value.trim();
   state.about.education = document.getElementById('aboutEdu').value.trim();
+  state.about.goalTitle = document.getElementById('aboutGoalTitle').value.trim();
+  state.about.goalIcon = document.getElementById('aboutGoalIcon').value.trim();
   state.about.goal = document.getElementById('aboutGoal').value.trim();
+  state.about.interestsTitle = document.getElementById('aboutInterestsTitle').value.trim();
+  state.about.interestsIcon = document.getElementById('aboutInterestsIcon').value.trim();
   state.about.interests = document.getElementById('aboutInterests').value.trim();
   state.about.p1 = document.getElementById('aboutP1').value.trim();
   state.about.p2 = document.getElementById('aboutP2').value.trim();
   state.about.p3 = document.getElementById('aboutP3').value.trim();
 
+  state.skills.sectionTag = document.getElementById('skillsSectionTag').value.trim();
+  state.skills.sectionTitlePrefix = document.getElementById('skillsTitlePrefix').value;
+  state.skills.sectionTitleAccent = document.getElementById('skillsTitleAccent').value.trim();
+  state.skills.langTitle = document.getElementById('skillsLangTitle').value.trim();
+  state.skills.toolsTitle = document.getElementById('skillsToolsTitle').value.trim();
+  state.skills.libsTitle = document.getElementById('skillsLibsTitle').value.trim();
+
+  state.projectsMeta.sectionTag = document.getElementById('projSectionTag').value.trim();
+  state.projectsMeta.sectionTitlePrefix = document.getElementById('projTitlePrefix').value;
+  state.projectsMeta.sectionTitleAccent = document.getElementById('projTitleAccent').value.trim();
+  state.projectsMeta.codeBtnText = document.getElementById('projCodeBtnText').value.trim();
+  state.projectsMeta.showMoreText = document.getElementById('projShowMoreText').value.trim();
+
+  state.certsMeta.sectionTag = document.getElementById('certSectionTag').value.trim();
+  state.certsMeta.sectionTitlePrefix = document.getElementById('certTitlePrefix').value;
+  state.certsMeta.sectionTitleAccent = document.getElementById('certTitleAccent').value.trim();
+  state.certsMeta.subtitleTemplate = document.getElementById('certSubtitleTpl').value.trim();
+
+  state.contact.sectionTag = document.getElementById('contactSectionTag').value.trim();
+  state.contact.sectionTitlePrefix = document.getElementById('contactTitlePrefix').value;
+  state.contact.sectionTitleAccent = document.getElementById('contactTitleAccent').value.trim();
+  state.contact.sectionSub = document.getElementById('contactSectionSub').value.trim();
+  state.contact.heading = document.getElementById('contactHeading').value.trim();
+  state.contact.intro = document.getElementById('contactIntro').value.trim();
   state.contact.email = document.getElementById('contactEmail').value.trim();
+  state.contact.phone = document.getElementById('contactPhone').value.trim();
+  state.contact.githubHandle = document.getElementById('githubHandle').value.trim();
   state.contact.githubUrl = document.getElementById('githubUrl').value.trim();
+  state.contact.linkedinName = document.getElementById('linkedinName').value.trim();
   state.contact.linkedinUrl = document.getElementById('linkedinUrl').value.trim();
+  state.contact.enquiryTypes = document.getElementById('enquiryTypes').value.split(',').map(s => s.trim()).filter(Boolean);
+  state.contact.submitBtnText = document.getElementById('contactSubmitText').value.trim() || 'Send Enquiry';
 }
 
 function renderSkillsLists() {
@@ -396,6 +575,8 @@ function renderProjects() {
             <i class="fas fa-star"></i> ${proj.featured ? 'Unfeature' : 'Make Main'}
           </button>
           <div class="item-actions">
+            <button type="button" class="icon-btn" onclick="moveItem('projects', ${i}, -1)" title="Move Up"><i class="fas fa-arrow-up"></i></button>
+            <button type="button" class="icon-btn" onclick="moveItem('projects', ${i}, 1)" title="Move Down"><i class="fas fa-arrow-down"></i></button>
             <button type="button" class="icon-btn" onclick="openProjectModal(${i})" title="Edit"><i class="fas fa-pen"></i></button>
             <button type="button" class="icon-btn" onclick="deleteProject(${i})" title="Delete"><i class="fas fa-trash"></i></button>
           </div>
@@ -418,6 +599,8 @@ function renderCertificates() {
         <div class="mgr-foot">
           <span class="pill pill-extra">${escapeHtml(cert.image)}</span>
           <div class="item-actions">
+            <button type="button" class="icon-btn" onclick="moveItem('certificates', ${i}, -1)" title="Move Up"><i class="fas fa-arrow-up"></i></button>
+            <button type="button" class="icon-btn" onclick="moveItem('certificates', ${i}, 1)" title="Move Down"><i class="fas fa-arrow-down"></i></button>
             <button type="button" class="icon-btn" onclick="openCertModal(${i})" title="Edit"><i class="fas fa-pen"></i></button>
             <button type="button" class="icon-btn" onclick="deleteCert(${i})" title="Delete"><i class="fas fa-trash"></i></button>
           </div>
@@ -594,6 +777,18 @@ window.openToolModal = (group, index = null) => {
   });
 };
 
+window.moveItem = (listKey, index, delta) => {
+  const arr = state[listKey];
+  if (!Array.isArray(arr)) return;
+  const target = index + delta;
+  if (target < 0 || target >= arr.length) return;
+  const [moved] = arr.splice(index, 1);
+  arr.splice(target, 0, moved);
+  if (listKey === 'projects') renderProjects();
+  else if (listKey === 'certificates') renderCertificates();
+  persistState('Order updated!');
+};
+
 window.toggleFeatured = (index) => {
   state.projects[index].featured = !state.projects[index].featured;
   renderProjects();
@@ -619,6 +814,11 @@ window.openProjectModal = (index = null) => {
     <div class="field-group"><label>Description</label><textarea id="mPDesc" rows="3" required>${escapeHtml(item.desc)}</textarea></div>
     <div class="field-group"><label>Image Path or Data URL</label><input id="mPImg" value="${escapeAttr(item.image)}" placeholder="assets/my_project.png" /></div>
     <div class="field-group"><label>Or Upload Image Preview</label><input id="mPImgFile" type="file" accept="image/*" /></div>
+    <div class="field-group"><label>Icon Class</label><input id="mPIcon" value="${escapeAttr(item.icon || 'fas fa-code')}" /></div>
+    <div class="form-grid">
+      <div class="field-group"><label>Banner Color 1</label><input id="mPC1" type="color" value="${escapeAttr(item.c1 || '#8B5CF6')}" /></div>
+      <div class="field-group"><label>Banner Color 2</label><input id="mPC2" type="color" value="${escapeAttr(item.c2 || '#38BDF8')}" /></div>
+    </div>
     <div class="field-group"><label>GitHub / Project URL</label><input id="mPUrl" value="${escapeAttr(item.url)}" required /></div>
     <label class="checkbox-row"><input id="mPFeat" type="checkbox" ${item.featured ? 'checked' : ''} /> Show in Main Featured Projects (Top 3)</label>
     <div class="modal-foot">
@@ -633,6 +833,9 @@ window.openProjectModal = (index = null) => {
       tags: document.getElementById('mPTags').value.split(',').map(t => t.trim()).filter(Boolean),
       desc: document.getElementById('mPDesc').value.trim(),
       image: document.getElementById('mPImg').value.trim(),
+      icon: document.getElementById('mPIcon').value.trim() || 'fas fa-code',
+      c1: document.getElementById('mPC1').value,
+      c2: document.getElementById('mPC2').value,
       url: document.getElementById('mPUrl').value.trim(),
       featured: document.getElementById('mPFeat').checked
     };
@@ -668,7 +871,10 @@ window.openCertModal = (index = null) => {
     <div class="field-group"><label>Date</label><input id="mCDate" value="${escapeAttr(item.date)}" required /></div>
     <div class="field-group"><label>Certificate Image Path or Data URL</label><input id="mCImg" value="${escapeAttr(item.image)}" placeholder="certs/my_cert.png" required /></div>
     <div class="field-group"><label>Or Upload Certificate Image</label><input id="mCImgFile" type="file" accept="image/*" /></div>
-    <div class="field-group"><label>Badge Color</label><input id="mCColor" type="color" value="${escapeAttr(item.color)}" /></div>
+    <div class="form-grid">
+      <div class="field-group"><label>Badge Icon Class</label><input id="mCIcon" value="${escapeAttr(item.icon || 'fas fa-award')}" /></div>
+      <div class="field-group"><label>Badge Color</label><input id="mCColor" type="color" value="${escapeAttr(item.color)}" /></div>
+    </div>
     <div class="modal-foot">
       <button type="button" class="btn btn-outline" onclick="document.getElementById('closeModalBtn').click()">Cancel</button>
       <button type="submit" class="btn btn-primary">Save Certificate</button>
@@ -680,6 +886,7 @@ window.openCertModal = (index = null) => {
       issuer: document.getElementById('mCIssuer').value.trim(),
       date: document.getElementById('mCDate').value.trim(),
       image: document.getElementById('mCImg').value.trim(),
+      icon: document.getElementById('mCIcon').value.trim() || 'fas fa-award',
       color: document.getElementById('mCColor').value
     };
     if (index !== null) state.certificates[index] = updated;
@@ -703,6 +910,28 @@ document.getElementById('addToolBtn').addEventListener('click', () => openToolMo
 document.getElementById('addLibBtn').addEventListener('click', () => openToolModal('libraries', null));
 document.getElementById('addProjectBtn').addEventListener('click', () => openProjectModal(null));
 document.getElementById('addCertBtn').addEventListener('click', () => openCertModal(null));
+
+document.getElementById('profileImageFile').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('profileImage').value = reader.result;
+    showToast('Profile image loaded — click Save Changes to apply!');
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById('resumeFileInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    document.getElementById('resumePath').value = reader.result;
+    showToast('Resume PDF loaded — click Save Changes to apply!');
+  };
+  reader.readAsDataURL(file);
+});
 
 document.getElementById('saveAllBtn').addEventListener('click', () => {
   collectFormValues();
