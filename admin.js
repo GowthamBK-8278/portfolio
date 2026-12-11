@@ -23,7 +23,7 @@ const DEFAULT_DATA = {
     shuffleBtnText: 'Randomize Design',
     defaultTheme: 'random',
     resumePath: 'assets/Gowtham_B_Resume.pdf',
-    profileImage: 'assets/profile_cutout.png',
+    profileImage: 'assets/images/profile_cutout.png',
     floatingCards: [
       { icon: 'fab fa-python', text: 'Python' },
       { icon: 'fas fa-chart-bar', text: 'Data Science' },
