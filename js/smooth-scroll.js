@@ -2,8 +2,8 @@
   'use strict';
 
   /**
-   * Integrates Lenis smooth scrolling with GSAP ScrollTrigger.
-   * Falls back cleanly to native scrolling when Lenis is unavailable or reduced-motion is active.
+   * Integrates Lenis smooth scrolling with GSAP ScrollTrigger and exposes scroll velocity
+   * so Three.js particle morphing reacts organically to scroll momentum.
    */
   function initSmoothScroll(onAnchorScroll) {
     const prefersReduced =
@@ -15,6 +15,8 @@
     if (gsap && ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger);
     }
+
+    let currentVelocity = 0;
 
     if (prefersReduced || typeof LenisCtor !== 'function') {
       function fallbackAnchor(e) {
@@ -32,6 +34,7 @@
 
       return {
         lenis: null,
+        getVelocity: () => 0,
         scrollToTarget(target) {
           const el = typeof target === 'string' ? document.querySelector(target) : target;
           if (el) el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
@@ -43,16 +46,17 @@
     }
 
     const lenis = new LenisCtor({
-      duration: 1.15,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.4
     });
 
-    if (ScrollTrigger) {
-      lenis.on('scroll', ScrollTrigger.update);
-    }
+    lenis.on('scroll', (e) => {
+      currentVelocity = e.velocity || 0;
+      if (ScrollTrigger) ScrollTrigger.update();
+    });
 
     let rafId = 0;
     let tickFn = null;
@@ -78,15 +82,18 @@
       if (!targetEl) return;
 
       e.preventDefault();
-      lenis.scrollTo(targetEl, { offset: -72, duration: 1.1 });
+      lenis.scrollTo(targetEl, { offset: -72, duration: 1.15 });
       if (typeof onAnchorScroll === 'function') onAnchorScroll(href);
     }
     document.addEventListener('click', handleAnchorClick);
 
     return {
       lenis,
+      getVelocity() {
+        return currentVelocity;
+      },
       scrollToTarget(target) {
-        lenis.scrollTo(target, { offset: -72, duration: 1.1 });
+        lenis.scrollTo(target, { offset: -72, duration: 1.15 });
       },
       destroy() {
         document.removeEventListener('click', handleAnchorClick);

@@ -16,18 +16,14 @@
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
-  <!-- Fixed Three.js 3D Cyber Gyroscope & Perspective Warp Canvas -->
+  <!-- Fixed Three.js 3D Multi-Stage Particle Morphing Canvas -->
   <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
 
-  <!-- Multi-Speed Parallax Neon Blue & Red Cyber Atmospheric Layers -->
+  <!-- Section-Shifting Ambient Glows & Parallax Layers -->
   <div class="cyber-ambient" aria-hidden="true">
-    <div class="cyber-glow cyber-glow-blue"></div>
-    <div class="cyber-glow cyber-glow-red"></div>
+    <div class="ambient-orb ambient-orb-primary parallax-layer-slow" id="ambientOrbPrimary"></div>
+    <div class="ambient-orb ambient-orb-secondary parallax-layer-fast" id="ambientOrbSecondary"></div>
     <div class="cyber-horizon-grid"></div>
-    <div class="cyber-beam cyber-beam-blue parallax-layer-slow"></div>
-    <div class="cyber-beam cyber-beam-red parallax-layer-fast"></div>
-    <div class="cyber-orb-ring cyber-ring-left parallax-layer-slow"></div>
-    <div class="cyber-orb-ring cyber-ring-right parallax-layer-fast"></div>
   </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -107,13 +103,13 @@
           </div>
         </div>
 
-        <!-- Freestanding Portrait in Hero Right Side with Neon Blue & Red Rim Glow -->
+        <!-- Freestanding Portrait in Hero Right Side Matched to Cyan-Violet UI -->
         <div class="hero-visual hero-anim parallax-hero-portrait">
-          <div class="portrait-halo-blue" aria-hidden="true"></div>
-          <div class="portrait-halo-red" aria-hidden="true"></div>
+          <div class="portrait-halo-primary" aria-hidden="true"></div>
+          <div class="portrait-halo-secondary" aria-hidden="true"></div>
           <div class="portrait-ring" aria-hidden="true"></div>
           <img
-            src="assets/images/profile_cyberpunk.png"
+            src="assets/images/profile_prism.png"
             alt="Gowtham.B portrait"
             class="hero-portrait"
             id="heroPortrait"

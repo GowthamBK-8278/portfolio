@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GOWTHAM.B — NEON CYBERPUNK 3D CITY PORTFOLIO (BLUE & RED GLOW SYSTEM)
+   GOWTHAM.B — MULTI-SCENE 3D PRISM PORTFOLIO (LENIS × THREE.JS × GSAP)
    ========================================================================== */
 
 *,
@@ -11,23 +11,19 @@
 }
 
 :root {
-  --bg-main: #05070E;
-  --bg-secondary: #0A0E1B;
-  --surface: rgba(10, 14, 27, 0.74);
-  --surface-strong: rgba(12, 17, 34, 0.9);
-  --border: rgba(0, 212, 255, 0.18);
-  --border-red: rgba(255, 30, 77, 0.34);
-  --border-glow: rgba(0, 212, 255, 0.55);
+  --bg-main: #070912;
+  --bg-secondary: #0C1020;
+  --surface: rgba(12, 16, 32, 0.74);
+  --surface-strong: rgba(15, 20, 40, 0.9);
+  --border: rgba(148, 163, 184, 0.15);
 
-  --text-primary: #F4F8FF;
-  --text-muted: #98A6C2;
+  /* Live scroll-morphing palette driven cleanly by GSAP ScrollTrigger */
+  --accent-1: #00E5FF;
+  --accent-2: #7C5CFC;
 
-  --neon-blue: #00D4FF;
-  --neon-red: #FF1E4D;
-  --neon-gradient: linear-gradient(135deg, var(--neon-blue) 0%, #6366F1 50%, var(--neon-red) 100%);
-  --glow-blue: rgba(0, 212, 255, 0.36);
-  --glow-red: rgba(255, 30, 77, 0.34);
-  --shadow-card: 0 24px 60px rgba(2, 4, 10, 0.78);
+  --text-primary: #F4F7FF;
+  --text-muted: #97A4C0;
+  --shadow-card: 0 24px 60px rgba(2, 4, 12, 0.72);
 
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,7 +46,7 @@ html {
 
 body {
   font-family: var(--font-body);
-  background: radial-gradient(circle at 50% 0%, #0E1630 0%, var(--bg-main) 58%);
+  background: radial-gradient(circle at 50% 0%, #101630 0%, var(--bg-main) 56%);
   color: var(--text-primary);
   line-height: 1.65;
   overflow-x: hidden;
@@ -78,7 +74,7 @@ button {
 }
 
 /* ==========================================================================
-   3D CANVAS, NEON AMBIENT LIGHTS & PARALLAX CYBERPUNK CITYSCAPE
+   3D CANVAS, SECTION-SHIFTING AMBIENT ORBS & PERSPECTIVE HORIZON
    ========================================================================== */
 .bg-canvas {
   position: fixed;
@@ -98,27 +94,29 @@ button {
   perspective: 520px;
 }
 
-.cyber-glow {
+.ambient-orb {
   position: absolute;
   border-radius: 50%;
   filter: blur(125px);
+  transition: background 0.6s ease;
+  will-change: transform;
 }
 
-.cyber-glow-blue {
-  width: 520px;
-  height: 520px;
-  background: var(--neon-blue);
-  top: -140px;
+.ambient-orb-primary {
+  width: 540px;
+  height: 540px;
+  background: var(--accent-1);
+  top: -150px;
   left: -90px;
   opacity: 0.2;
 }
 
-.cyber-glow-red {
+.ambient-orb-secondary {
   width: 540px;
   height: 540px;
-  background: var(--neon-red);
-  top: 12%;
-  right: -120px;
+  background: var(--accent-2);
+  top: 18%;
+  right: -130px;
   opacity: 0.22;
 }
 
@@ -127,61 +125,15 @@ button {
   bottom: -18%;
   left: -25%;
   right: -25%;
-  height: 56%;
+  height: 54%;
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 30, 77, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(0, 229, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 92, 252, 0.1) 1px, transparent 1px);
   background-size: 62px 62px;
   transform: rotateX(70deg);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 85%);
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 85%);
-  animation: cyberGridScroll 18s linear infinite;
-}
-
-.cyber-beam {
-  position: absolute;
-  width: 2px;
-  height: 140vh;
-  top: -20vh;
-  opacity: 0.28;
-  will-change: transform;
-}
-
-.cyber-beam-blue {
-  left: 14%;
-  background: linear-gradient(180deg, transparent, var(--neon-blue), transparent);
-  box-shadow: 0 0 24px var(--neon-blue);
-  transform: rotate(16deg);
-}
-
-.cyber-beam-red {
-  right: 16%;
-  background: linear-gradient(180deg, transparent, var(--neon-red), transparent);
-  box-shadow: 0 0 24px var(--neon-red);
-  transform: rotate(-14deg);
-}
-
-.cyber-orb-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px dashed rgba(0, 212, 255, 0.16);
-  will-change: transform;
-}
-
-.cyber-ring-left {
-  width: 460px;
-  height: 460px;
-  top: 26%;
-  left: -180px;
-  border-color: rgba(0, 212, 255, 0.22);
-}
-
-.cyber-ring-right {
-  width: 520px;
-  height: 520px;
-  bottom: 8%;
-  right: -210px;
-  border-color: rgba(255, 30, 77, 0.22);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent 84%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent 84%);
+  animation: cyberGridScroll 20s linear infinite;
 }
 
 .scroll-progress {
@@ -190,8 +142,8 @@ button {
   left: 0;
   height: 2.5px;
   width: 0%;
-  background: linear-gradient(90deg, var(--neon-blue), var(--neon-red));
-  box-shadow: 0 0 12px var(--neon-blue);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+  box-shadow: 0 0 12px var(--accent-1);
   z-index: 1100;
   pointer-events: none;
 }
@@ -203,12 +155,12 @@ button {
   background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--neon-blue), var(--neon-red));
+  background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
   border-radius: 999px;
 }
 
 /* ==========================================================================
-   LAYOUT UTILITIES, TEXT REVEAL & CINEMATIC SECTIONS
+   LAYOUT UTILITIES, TEXT REVEAL & CINEMATIC TRANSITIONS
    ========================================================================== */
 .container {
   width: 100%;
@@ -229,12 +181,12 @@ button {
 .section-tinted {
   background: linear-gradient(
     180deg,
-    rgba(10, 14, 27, 0.45) 0%,
-    rgba(10, 14, 27, 0.82) 50%,
-    rgba(10, 14, 27, 0.45) 100%
+    rgba(12, 16, 32, 0.42) 0%,
+    rgba(12, 16, 32, 0.8) 50%,
+    rgba(12, 16, 32, 0.42) 100%
   );
-  border-top: 1px solid rgba(0, 212, 255, 0.16);
-  border-bottom: 1px solid rgba(255, 30, 77, 0.22);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .section-header {
@@ -251,7 +203,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--neon-blue);
+  color: var(--accent-1);
   margin-bottom: 12px;
 }
 
@@ -259,7 +211,7 @@ button {
   content: '';
   width: 24px;
   height: 1.5px;
-  background: linear-gradient(90deg, var(--neon-blue), var(--neon-red));
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
 }
 
 .section-heading {
@@ -269,7 +221,6 @@ button {
   color: var(--text-primary);
 }
 
-/* Masked Slide-Up Text Reveal */
 .reveal-clip {
   overflow: hidden;
   display: block;
@@ -287,11 +238,11 @@ button {
 }
 
 .text-cyber {
-  background: linear-gradient(125deg, var(--neon-blue) 0%, #93C5FD 45%, var(--neon-red) 100%);
+  background: linear-gradient(125deg, var(--accent-1) 0%, #A5B4FC 48%, var(--accent-2) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 18px rgba(0, 212, 255, 0.28));
+  filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.24));
 }
 
 .glass-card {
@@ -304,7 +255,7 @@ button {
   box-shadow: var(--shadow-card);
 }
 
-/* Dual-Neon Spotlight & 3D Tilt Cards */
+/* Spotlight & 3D Tilt Cards */
 .spotlight-card {
   overflow: hidden;
   transform-style: preserve-3d;
@@ -317,8 +268,8 @@ button {
   inset: 0;
   background: radial-gradient(
     280px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(0, 212, 255, 0.14),
-    rgba(255, 30, 77, 0.09) 48%,
+    rgba(0, 229, 255, 0.12),
+    rgba(124, 92, 252, 0.08) 48%,
     transparent 72%
   );
   opacity: 0;
@@ -328,11 +279,8 @@ button {
 }
 
 .spotlight-card:hover {
-  border-color: var(--neon-blue);
-  box-shadow:
-    0 28px 66px rgba(2, 4, 10, 0.85),
-    -6px 0 26px rgba(0, 212, 255, 0.2),
-    6px 0 26px rgba(255, 30, 77, 0.2);
+  border-color: var(--accent-1);
+  box-shadow: 0 28px 66px rgba(2, 4, 12, 0.85), 0 0 28px rgba(0, 229, 255, 0.16);
 }
 
 .spotlight-card:hover::after {
@@ -363,26 +311,25 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(125deg, var(--neon-blue) 0%, #3B82F6 45%, var(--neon-red) 100%);
+  background: linear-gradient(125deg, var(--accent-1) 0%, #3B82F6 45%, var(--accent-2) 100%);
   color: #FFFFFF;
-  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.28), 0 0 24px rgba(255, 30, 77, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 229, 255, 0.26), 0 0 22px rgba(124, 92, 252, 0.22);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 38px rgba(0, 212, 255, 0.42), 0 0 30px rgba(255, 30, 77, 0.38);
+  box-shadow: 0 14px 36px rgba(0, 229, 255, 0.4), 0 0 28px rgba(124, 92, 252, 0.38);
 }
 
 .btn-glass {
-  background: rgba(10, 14, 27, 0.72);
+  background: rgba(12, 16, 32, 0.74);
   color: var(--text-primary);
-  border-color: rgba(0, 212, 255, 0.32);
+  border-color: rgba(148, 163, 184, 0.28);
 }
 
 .btn-glass:hover {
-  border-color: var(--neon-red);
-  background: rgba(255, 30, 77, 0.12);
-  box-shadow: 0 0 24px rgba(255, 30, 77, 0.28);
+  border-color: var(--accent-1);
+  background: rgba(0, 229, 255, 0.1);
   transform: translateY(-2px);
 }
 
@@ -407,11 +354,11 @@ button {
 
 .navbar.scrolled {
   padding: 12px 0;
-  background: rgba(5, 7, 14, 0.86);
+  background: rgba(7, 9, 18, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom-color: rgba(0, 212, 255, 0.25);
-  box-shadow: 0 10px 34px rgba(2, 4, 10, 0.65);
+  border-bottom-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 10px 34px rgba(2, 4, 12, 0.65);
 }
 
 .nav-inner {
@@ -430,7 +377,7 @@ button {
 .brand-mark {
   font-size: 1.48rem;
   font-weight: 700;
-  background: linear-gradient(120deg, var(--neon-blue), var(--neon-red));
+  background: linear-gradient(120deg, var(--accent-1), var(--accent-2));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -440,8 +387,8 @@ button {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--neon-red);
-  box-shadow: 0 0 12px var(--neon-red);
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
 }
 
 .nav-menu {
@@ -463,8 +410,8 @@ button {
 .nav-link:hover,
 .nav-link.active {
   color: var(--text-primary);
-  background: linear-gradient(90deg, rgba(0, 212, 255, 0.14), rgba(255, 30, 77, 0.14));
-  box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.26);
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.14), rgba(124, 92, 252, 0.14));
+  box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.24);
 }
 
 .nav-actions {
@@ -485,7 +432,7 @@ button {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(10, 14, 27, 0.8);
+  background: rgba(12, 16, 32, 0.8);
   border: 1px solid var(--border);
 }
 
@@ -528,22 +475,21 @@ button {
   gap: 10px;
   padding: 7px 15px;
   border-radius: 999px;
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.32);
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.3);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--neon-blue);
+  color: var(--accent-1);
   margin-bottom: 22px;
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.16);
 }
 
 .badge-pulse {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--neon-red);
-  box-shadow: 0 0 12px var(--neon-red);
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent-2);
   animation: pulseDot 1.8s ease-in-out infinite;
 }
 
@@ -563,12 +509,12 @@ button {
 }
 
 .typed-word {
-  color: var(--neon-blue);
-  text-shadow: 0 0 16px rgba(0, 212, 255, 0.45);
+  color: var(--accent-1);
+  text-shadow: 0 0 16px rgba(0, 229, 255, 0.38);
 }
 
 .typed-caret {
-  color: var(--neon-red);
+  color: var(--accent-2);
   animation: caretBlink 0.9s step-end infinite;
 }
 
@@ -586,7 +532,7 @@ button {
   gap: 14px;
 }
 
-/* Hero Right Portrait Stage (Dual Neon Blue & Red Glow over Spinning 3D City) */
+/* Hero Right Portrait Stage (Cyan + Violet Halo matched to UI) */
 .hero-visual {
   position: relative;
   display: flex;
@@ -595,26 +541,26 @@ button {
   min-height: 460px;
 }
 
-.portrait-halo-blue {
+.portrait-halo-primary {
   position: absolute;
   width: 280px;
   height: 280px;
   bottom: 58px;
-  left: 22%;
+  left: 20%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 212, 255, 0.34), transparent 72%);
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.34), transparent 72%);
   filter: blur(36px);
   pointer-events: none;
 }
 
-.portrait-halo-red {
+.portrait-halo-secondary {
   position: absolute;
   width: 280px;
   height: 280px;
   bottom: 48px;
   right: 16%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 30, 77, 0.32), transparent 72%);
+  background: radial-gradient(circle, rgba(124, 92, 252, 0.34), transparent 72%);
   filter: blur(36px);
   pointer-events: none;
 }
@@ -626,8 +572,8 @@ button {
   top: 52%;
   left: 50%;
   border-radius: 50%;
-  border: 1px dashed rgba(0, 212, 255, 0.3);
-  box-shadow: 0 0 26px rgba(255, 30, 77, 0.14);
+  border: 1px dashed rgba(0, 229, 255, 0.28);
+  box-shadow: 0 0 26px rgba(124, 92, 252, 0.16);
   pointer-events: none;
   animation: spinOrbit 28s linear infinite;
 }
@@ -639,7 +585,7 @@ button {
   max-height: 490px;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 24px 44px rgba(2, 4, 10, 0.85));
+  filter: drop-shadow(0 24px 44px rgba(2, 4, 12, 0.85));
   animation: floatPortrait 6s ease-in-out infinite;
 }
 
@@ -659,8 +605,8 @@ button {
   border-radius: 999px;
   background: var(--surface-strong);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 212, 255, 0.34);
-  box-shadow: 0 12px 28px rgba(2, 4, 10, 0.68), 0 0 18px rgba(0, 212, 255, 0.18);
+  border: 1px solid rgba(0, 229, 255, 0.34);
+  box-shadow: 0 12px 28px rgba(2, 4, 12, 0.65), 0 0 18px rgba(0, 229, 255, 0.16);
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
@@ -670,7 +616,7 @@ button {
 .hero-float-chip i {
   width: 16px;
   height: 16px;
-  color: var(--neon-blue);
+  color: var(--accent-1);
 }
 
 .hero-float-chip:nth-child(1) {
@@ -682,14 +628,14 @@ button {
 .hero-float-chip:nth-child(2) {
   top: 28%;
   right: 0;
-  border-color: rgba(255, 30, 77, 0.42);
-  box-shadow: 0 12px 28px rgba(2, 4, 10, 0.68), 0 0 18px rgba(255, 30, 77, 0.22);
+  border-color: rgba(124, 92, 252, 0.42);
+  box-shadow: 0 12px 28px rgba(2, 4, 12, 0.65), 0 0 18px rgba(124, 92, 252, 0.22);
   animation: floatPortrait 6.2s ease-in-out infinite reverse;
 }
 
 .hero-float-chip:nth-child(2) svg,
 .hero-float-chip:nth-child(2) i {
-  color: var(--neon-red);
+  color: var(--accent-2);
 }
 
 .hero-float-chip:nth-child(3) {
@@ -717,7 +663,7 @@ button {
 .scroll-line {
   width: 1.5px;
   height: 34px;
-  background: linear-gradient(to bottom, var(--neon-blue), var(--neon-red), transparent);
+  background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), transparent);
   animation: scrollBounce 2.2s ease-in-out infinite;
 }
 
@@ -770,9 +716,9 @@ button {
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.16), rgba(255, 30, 77, 0.14));
-  border: 1px solid rgba(0, 212, 255, 0.32);
-  color: var(--neon-blue);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(124, 92, 252, 0.16));
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  color: var(--accent-1);
   flex-shrink: 0;
 }
 
@@ -813,7 +759,7 @@ button {
 .skill-block-title i {
   width: 20px;
   height: 20px;
-  color: var(--neon-blue);
+  color: var(--accent-1);
 }
 
 .lang-grid {
@@ -851,10 +797,10 @@ button {
 
 .ring-fg {
   fill: none;
-  stroke: var(--ring-color, var(--neon-blue));
+  stroke: var(--ring-color, var(--accent-1));
   stroke-width: 7;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 8px var(--ring-color, var(--neon-blue)));
+  filter: drop-shadow(0 0 8px var(--ring-color, var(--accent-1)));
 }
 
 .ring-percent {
@@ -897,7 +843,7 @@ button {
   display: flex;
   align-items: center;
   gap: 14px;
-  border-left: 3px solid var(--accent-color, var(--neon-blue));
+  border-left: 3px solid var(--accent-color, var(--accent-1));
 }
 
 .tool-icon {
@@ -907,7 +853,7 @@ button {
   display: grid;
   place-items: center;
   background: rgba(255, 255, 255, 0.05);
-  color: var(--accent-color, var(--neon-blue));
+  color: var(--accent-color, var(--accent-1));
   flex-shrink: 0;
 }
 
@@ -965,13 +911,13 @@ button {
   left: 12px;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(5, 7, 14, 0.86);
+  background: rgba(7, 9, 18, 0.86);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 212, 255, 0.35);
+  border: 1px solid rgba(0, 229, 255, 0.32);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--neon-blue);
+  color: var(--accent-1);
 }
 
 .project-content {
@@ -1012,8 +958,8 @@ button {
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(0, 212, 255, 0.08);
-  border: 1px solid rgba(0, 212, 255, 0.25);
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.24);
   color: var(--text-primary);
 }
 
@@ -1023,7 +969,7 @@ button {
   gap: 10px;
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid rgba(0, 212, 255, 0.14);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .projects-expand-wrap {
@@ -1037,7 +983,7 @@ button {
 }
 
 /* ==========================================================================
-   5. CERTIFICATES SECTION & LIGHTBOX
+   5. CERTIFICATES SECTION — CLASSIC OLD WEBSITE CARD STYLE + LIGHTBOX
    ========================================================================== */
 .certs-grid {
   display: grid;
@@ -1048,16 +994,63 @@ button {
 .cert-card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  padding: 20px;
+  gap: 14px;
   cursor: pointer;
   text-align: left;
+  border-top: 3px solid var(--cert-color, var(--accent-1));
+  background:
+    radial-gradient(circle at top right, color-mix(in srgb, var(--cert-color, #00E5FF) 12%, transparent), transparent 62%),
+    var(--surface);
+}
+
+.cert-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.cert-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--cert-color, #00E5FF) 16%, rgba(12, 16, 32, 0.85));
+  border: 1px solid color-mix(in srgb, var(--cert-color, #00E5FF) 42%, transparent);
+  color: var(--cert-color, var(--accent-1));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cert-color, #00E5FF) 24%, transparent);
+  flex-shrink: 0;
+}
+
+.cert-icon-badge svg,
+.cert-icon-badge i {
+  width: 20px;
+  height: 20px;
+}
+
+.cert-date-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--cert-color, var(--accent-1));
 }
 
 .cert-thumb {
   position: relative;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--bg-secondary);
+  border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
 .cert-thumb img {
@@ -1071,38 +1064,41 @@ button {
   transform: scale(1.06);
 }
 
-.cert-date-pill {
-  display: inline-block;
+.cert-verified-pill {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 30, 77, 0.14);
-  border: 1px solid rgba(255, 30, 77, 0.36);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  background: rgba(7, 9, 18, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--cert-color, #00E5FF) 45%, transparent);
+  font-size: 0.68rem;
   font-weight: 600;
-  color: #FF6B8B;
+  color: #F4F7FF;
 }
 
-.cert-thumb .cert-date-pill {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  background: rgba(5, 7, 14, 0.88);
-  backdrop-filter: blur(8px);
+.cert-verified-pill svg {
+  width: 12px;
+  height: 12px;
+  color: var(--cert-color, var(--accent-1));
 }
 
 .cert-body {
-  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   position: relative;
   z-index: 1;
 }
 
 .cert-body h3 {
-  font-size: 1.04rem;
+  font-size: 1.06rem;
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .cert-body p {
@@ -1150,8 +1146,8 @@ button {
 
 .contact-card:hover {
   transform: translateX(4px);
-  border-color: var(--neon-blue);
-  box-shadow: 0 8px 28px rgba(0, 212, 255, 0.16);
+  border-color: var(--accent-1);
+  box-shadow: 0 8px 28px rgba(0, 229, 255, 0.16);
 }
 
 .contact-icon {
@@ -1160,8 +1156,8 @@ button {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, rgba(0, 212, 255, 0.16), rgba(255, 30, 77, 0.16));
-  color: var(--neon-blue);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.16), rgba(124, 92, 252, 0.16));
+  color: var(--accent-1);
   flex-shrink: 0;
 }
 
@@ -1221,7 +1217,7 @@ button {
   width: 100%;
   padding: 12px 15px;
   border-radius: 11px;
-  background: rgba(5, 7, 14, 0.86);
+  background: rgba(7, 9, 18, 0.86);
   border: 1px solid var(--border);
   color: var(--text-primary);
   font-family: inherit;
@@ -1233,24 +1229,24 @@ button {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: var(--neon-blue);
-  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.16);
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16);
 }
 
 .form-field input.is-invalid,
 .form-field textarea.is-invalid {
-  border-color: var(--neon-red);
+  border-color: #F87171;
 }
 
 .form-field input:-webkit-autofill,
 .form-field textarea:-webkit-autofill {
   -webkit-text-fill-color: var(--text-primary);
-  -webkit-box-shadow: 0 0 0 1000px #0A0E1B inset;
+  -webkit-box-shadow: 0 0 0 1000px #0C1020 inset;
 }
 
 .field-error {
   font-size: 0.76rem;
-  color: #FF8AA5;
+  color: #FCA5A5;
   min-height: 1.05em;
 }
 
@@ -1273,13 +1269,13 @@ button {
 }
 
 .form-feedback.is-notice {
-  background: rgba(0, 212, 255, 0.12);
-  border: 1px solid rgba(0, 212, 255, 0.34);
+  background: rgba(0, 229, 255, 0.12);
+  border: 1px solid rgba(0, 229, 255, 0.34);
   color: #BAE6FD;
 }
 
 .form-feedback a {
-  color: var(--neon-blue);
+  color: var(--accent-1);
   text-decoration: underline;
   font-weight: 600;
 }
@@ -1291,8 +1287,8 @@ button {
   position: relative;
   z-index: 2;
   padding: 36px 0;
-  border-top: 1px solid rgba(0, 212, 255, 0.2);
-  background: rgba(5, 7, 14, 0.94);
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+  background: rgba(7, 9, 18, 0.94);
 }
 
 .footer-inner {
@@ -1339,8 +1335,7 @@ button {
 
 .footer-icon-btn:hover {
   color: var(--text-primary);
-  border-color: var(--neon-red);
-  box-shadow: 0 0 16px rgba(255, 30, 77, 0.36);
+  border-color: var(--accent-1);
   transform: translateY(-2px);
 }
 
@@ -1351,7 +1346,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 2500;
-  background: rgba(3, 5, 11, 0.88);
+  background: rgba(4, 6, 14, 0.88);
   backdrop-filter: blur(14px);
   display: none;
   align-items: center;
@@ -1393,7 +1388,7 @@ button {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(5, 7, 14, 0.88);
+  background: rgba(7, 9, 18, 0.88);
   border: 1px solid var(--border);
   color: #fff;
   display: grid;
@@ -1450,7 +1445,7 @@ button {
 }
 
 /* ==========================================================================
-   DUAL NEON CURSOR
+   CUSTOM CURSOR
    ========================================================================== */
 .cursor-dot,
 .cursor-ring {
@@ -1487,8 +1482,8 @@ button {
     height: 7px;
     margin: -3.5px 0 0 -3.5px;
     border-radius: 50%;
-    background: var(--neon-blue);
-    box-shadow: 0 0 12px var(--neon-blue);
+    background: var(--accent-1);
+    box-shadow: 0 0 12px var(--accent-1);
   }
 
   .cursor-ring {
@@ -1496,8 +1491,8 @@ button {
     height: 34px;
     margin: -17px 0 0 -17px;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 30, 77, 0.78);
-    box-shadow: 0 0 12px rgba(0, 212, 255, 0.22);
+    border: 1.5px solid var(--accent-2);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
     transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease, opacity 0.25s ease;
   }
 
@@ -1510,8 +1505,8 @@ button {
     width: 48px;
     height: 48px;
     margin: -24px 0 0 -24px;
-    border-color: var(--neon-blue);
-    background: rgba(0, 212, 255, 0.08);
+    border-color: var(--accent-1);
+    background: rgba(0, 229, 255, 0.08);
   }
 
   .cursor-dot.is-hidden,

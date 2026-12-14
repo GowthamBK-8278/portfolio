@@ -40,10 +40,114 @@
   }
 
   /**
-   * 3D Neon Cyberpunk Quantum Gyroscope + Perspective Warp Particle Field
-   * Glowing Electric Blue (#00D4FF) & Neon Red (#FF1E4D) geometry with pointer parallax & scroll depth.
+   * Builds 6 precomputed 3D morph shapes + color buffers:
+   * 0: Quantum Neural Sphere (Hero)        - Cyan / Violet
+   * 1: Double DNA Data Helix (About)       - Emerald / Cyan
+   * 2: 3D Tesseract Cube Matrix (Skills)   - Indigo / Amber
+   * 3: Dynamic Torus Knot (Projects)       - Magenta / Cyan
+   * 4: Star Crown Constellation (Certs)    - Gold / Violet
+   * 5: Swirling Vortex Portal (Contact)    - Cyan / Emerald
    */
-  function initCyberWarpScene(canvas) {
+  function buildMorphShapes(count) {
+    const shapes = Array.from({ length: 6 }, () => new Float32Array(count * 3));
+    const palettes = [
+      [new THREE.Color(0x00e5ff), new THREE.Color(0x7c5cfc)],
+      [new THREE.Color(0x10b981), new THREE.Color(0x00e5ff)],
+      [new THREE.Color(0x6366f1), new THREE.Color(0xf59e0b)],
+      [new THREE.Color(0xec4899), new THREE.Color(0x00d4ff)],
+      [new THREE.Color(0xf59e0b), new THREE.Color(0x7c5cfc)],
+      [new THREE.Color(0x00e5ff), new THREE.Color(0x10b981)]
+    ];
+    const colors = palettes.map(() => new Float32Array(count * 3));
+
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const gridSide = Math.ceil(Math.cbrt(count));
+
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      const frac = i / count;
+
+      // 0: Quantum Sphere
+      {
+        const y = 1 - (i / (count - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = goldenAngle * i;
+        const radius = 2.75 + (i % 5 === 0 ? 0.35 : 0);
+        shapes[0][i3] = Math.cos(theta) * r * radius;
+        shapes[0][i3 + 1] = y * radius;
+        shapes[0][i3 + 2] = Math.sin(theta) * r * radius;
+      }
+
+      // 1: Double DNA Data Helix
+      {
+        const strand = i % 2 === 0 ? 1 : -1;
+        const angle = frac * Math.PI * 8;
+        const rad = 1.65;
+        shapes[1][i3] = Math.cos(angle) * rad * strand;
+        shapes[1][i3 + 1] = (frac - 0.5) * 6.2;
+        shapes[1][i3 + 2] = Math.sin(angle) * rad * strand;
+      }
+
+      // 2: 3D Cube Matrix
+      {
+        const ix = i % gridSide;
+        const iy = Math.floor(i / gridSide) % gridSide;
+        const iz = Math.floor(i / (gridSide * gridSide));
+        const spacing = 4.2 / Math.max(1, gridSide - 1);
+        shapes[2][i3] = ix * spacing - 2.1;
+        shapes[2][i3 + 1] = iy * spacing - 2.1;
+        shapes[2][i3 + 2] = iz * spacing - 2.1;
+      }
+
+      // 3: Dynamic Torus Knot (p=2, q=3)
+      {
+        const t = frac * Math.PI * 2;
+        const p = 2;
+        const q = 3;
+        const rKnot = 1.9 + 0.72 * Math.cos(q * t);
+        const jitter = ((i % 7) - 3) * 0.06;
+        shapes[3][i3] = rKnot * Math.cos(p * t) + jitter;
+        shapes[3][i3 + 1] = 0.95 * Math.sin(q * t) + jitter;
+        shapes[3][i3 + 2] = rKnot * Math.sin(p * t);
+      }
+
+      // 4: Star Crown Constellation
+      {
+        const ringIdx = i % 3;
+        const a = frac * Math.PI * 2 * (ringIdx + 2);
+        const crownR = 1.85 + ringIdx * 0.65;
+        const spike = Math.abs(Math.sin(a * 4)) * 1.15;
+        shapes[4][i3] = Math.cos(a) * crownR;
+        shapes[4][i3 + 1] = spike + (ringIdx - 1) * 0.75;
+        shapes[4][i3 + 2] = Math.sin(a) * crownR;
+      }
+
+      // 5: Swirling Signal Vortex
+      {
+        const turns = 6;
+        const angle = frac * Math.PI * 2 * turns;
+        const r = 0.55 + frac * 3.1;
+        shapes[5][i3] = Math.cos(angle) * r;
+        shapes[5][i3 + 1] = Math.sin(angle) * r;
+        shapes[5][i3 + 2] = (frac - 0.5) * 4.5;
+      }
+
+      // Fill gradient colors for each stage
+      palettes.forEach((pair, sIdx) => {
+        const c = new THREE.Color().lerpColors(pair[0], pair[1], (i % 9) / 8);
+        colors[sIdx][i3] = c.r;
+        colors[sIdx][i3 + 1] = c.g;
+        colors[sIdx][i3 + 2] = c.b;
+      });
+    }
+
+    return { shapes, colors, palettes };
+  }
+
+  /**
+   * 3D Multi-Stage Particle Morphing Engine synchronized with Lenis + GSAP ScrollTrigger.
+   */
+  function initMorphing3DUniverse(canvas, getLenisVelocity) {
     if (!canvas || typeof THREE === 'undefined') return () => {};
 
     let renderer;
@@ -55,186 +159,110 @@
         powerPreference: 'high-performance'
       });
     } catch (err) {
-      console.warn('WebGL unavailable for 3D Cyber Warp scene:', err);
+      console.warn('WebGL unavailable for 3D Morphing Universe:', err);
       return () => {};
     }
 
     const isMobile = () => window.innerWidth < 768;
+    const count = isMobile() ? 260 : 620;
+    const { shapes, colors, palettes } = buildMorphShapes(count);
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 150);
-    camera.position.set(0, 0.5, 12.2);
+    camera.position.set(0, 0, 11.8);
 
-    const texBlue = createGlowTexture('#00D4FF', 'rgba(0, 212, 255, 0.26)');
-    const texRed = createGlowTexture('#FF1E4D', 'rgba(255, 30, 77, 0.25)');
+    const glowTex = createGlowTexture('#FFFFFF', 'rgba(0, 229, 255, 0.24)');
 
-    const cBlue = new THREE.Color(0x00d4ff);
-    const cRed = new THREE.Color(0xff1e4d);
+    const morphGroup = new THREE.Group();
+    scene.add(morphGroup);
 
-    // 1. 3D Neon Quantum Gyroscope Assembly
-    const coreGroup = new THREE.Group();
-    scene.add(coreGroup);
+    // Live Morphing Particle Cloud
+    const livePos = new Float32Array(shapes[0]);
+    const liveCol = new Float32Array(colors[0]);
+    const morphGeo = new THREE.BufferGeometry();
+    morphGeo.setAttribute('position', new THREE.BufferAttribute(livePos, 3));
+    morphGeo.setAttribute('color', new THREE.BufferAttribute(liveCol, 3));
 
-    const knotMesh = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.35, 0.34, isMobile() ? 64 : 110, 14, 2, 3),
-      new THREE.MeshBasicMaterial({
-        color: 0x00d4ff,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.24,
-        blending: THREE.AdditiveBlending
-      })
-    );
-    coreGroup.add(knotMesh);
-
-    const icosaShell = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(2.45, 1),
-      new THREE.MeshBasicMaterial({
-        color: 0xff1e4d,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.18,
-        blending: THREE.AdditiveBlending
-      })
-    );
-    coreGroup.add(icosaShell);
-
-    // Dual Counter-Rotating Gyroscopic Energy Rings
-    const ringSpecs = [
-      { r: 2.95, tube: 0.022, color: 0x00d4ff, op: 0.65, rx: 0.45, ry: 0.25, sx: 0.004, sy: 0.007 },
-      { r: 3.45, tube: 0.018, color: 0xff1e4d, op: 0.58, rx: -0.6, ry: 0.42, sx: -0.005, sy: 0.006 },
-      { r: 3.9, tube: 0.014, color: 0x00d4ff, op: 0.42, rx: 0.9, ry: -0.35, sx: 0.003, sy: -0.005 }
-    ];
-    const gyroRings = [];
-    ringSpecs.forEach((spec) => {
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(spec.r, spec.tube, 14, 110),
-        new THREE.MeshBasicMaterial({
-          color: spec.color,
-          transparent: true,
-          opacity: spec.op,
-          blending: THREE.AdditiveBlending
-        })
-      );
-      ring.rotation.set(spec.rx, spec.ry, 0);
-      coreGroup.add(ring);
-      gyroRings.push({ mesh: ring, sx: spec.sx, sy: spec.sy });
+    const morphMat = new THREE.PointsMaterial({
+      size: isMobile() ? 0.24 : 0.27,
+      map: glowTex,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.94,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
     });
+    const morphPoints = new THREE.Points(morphGeo, morphMat);
+    morphGroup.add(morphPoints);
 
-    // Glowing Orbiting Nodes Shell
-    const orbCount = isMobile() ? 55 : 120;
-    const orbPos = new Float32Array(orbCount * 3);
-    const orbCol = new Float32Array(orbCount * 3);
-    for (let i = 0; i < orbCount; i++) {
-      const phi = Math.acos(1 - (2 * (i + 0.5)) / orbCount);
-      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const rad = 2.75 + (Math.random() - 0.5) * 0.45;
-      orbPos[i * 3] = Math.cos(theta) * Math.sin(phi) * rad;
-      orbPos[i * 3 + 1] = Math.cos(phi) * rad;
-      orbPos[i * 3 + 2] = Math.sin(theta) * Math.sin(phi) * rad;
-      const col = i % 2 === 0 ? cBlue : cRed;
-      orbCol[i * 3] = col.r;
-      orbCol[i * 3 + 1] = col.g;
-      orbCol[i * 3 + 2] = col.b;
+    // Companion Wireframe Cage + Orbital Halo Rings (tint shifts with section palette)
+    const wireframeMat = new THREE.MeshBasicMaterial({
+      color: 0x00e5ff,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.16,
+      blending: THREE.AdditiveBlending
+    });
+    const companionCage = new THREE.Mesh(new THREE.IcosahedronGeometry(2.15, 1), wireframeMat);
+    morphGroup.add(companionCage);
+
+    const ringMatA = new THREE.MeshBasicMaterial({
+      color: 0x7c5cfc,
+      transparent: true,
+      opacity: 0.34,
+      blending: THREE.AdditiveBlending
+    });
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(3.35, 0.014, 12, 110), ringMatA);
+    ringA.rotation.set(0.45, 0.25, 0);
+    morphGroup.add(ringA);
+
+    const ringMatB = new THREE.MeshBasicMaterial({
+      color: 0x00e5ff,
+      transparent: true,
+      opacity: 0.26,
+      blending: THREE.AdditiveBlending
+    });
+    const ringB = new THREE.Mesh(new THREE.TorusGeometry(3.85, 0.012, 12, 110), ringMatB);
+    ringB.rotation.set(-0.55, -0.35, 0.3);
+    morphGroup.add(ringB);
+
+    // Ambient Deep Space Stars
+    const starCount = isMobile() ? 110 : 300;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount; i++) {
+      starPos[i * 3] = (Math.random() - 0.5) * 36;
+      starPos[i * 3 + 1] = (Math.random() - 0.5) * 22;
+      starPos[i * 3 + 2] = -3 - Math.random() * 18;
     }
-    const orbGeo = new THREE.BufferGeometry();
-    orbGeo.setAttribute('position', new THREE.BufferAttribute(orbPos, 3));
-    orbGeo.setAttribute('color', new THREE.BufferAttribute(orbCol, 3));
-    const orbPoints = new THREE.Points(
-      orbGeo,
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starField = new THREE.Points(
+      starGeo,
       new THREE.PointsMaterial({
-        size: 0.24,
-        map: texBlue,
-        vertexColors: true,
+        size: 0.13,
+        map: glowTex,
+        color: 0xffffff,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.56,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       })
     );
-    coreGroup.add(orbPoints);
+    scene.add(starField);
 
-    // 2. 3D Perspective Neon Wave Horizon Field
-    const cols = isMobile() ? 22 : 42;
-    const rows = isMobile() ? 16 : 26;
-    const waveCount = cols * rows;
-    const wavePos = new Float32Array(waveCount * 3);
-    const waveCol = new Float32Array(waveCount * 3);
-
-    let idx = 0;
-    for (let ix = 0; ix < cols; ix++) {
-      for (let iz = 0; iz < rows; iz++) {
-        wavePos[idx * 3] = (ix - cols / 2) * 0.78;
-        wavePos[idx * 3 + 1] = -3.85;
-        wavePos[idx * 3 + 2] = (iz - rows / 2) * 0.78 - 4.0;
-        const blend = ix / cols;
-        const col = new THREE.Color().lerpColors(cBlue, cRed, blend);
-        waveCol[idx * 3] = col.r;
-        waveCol[idx * 3 + 1] = col.g;
-        waveCol[idx * 3 + 2] = col.b;
-        idx++;
-      }
-    }
-
-    const waveGeo = new THREE.BufferGeometry();
-    waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
-    waveGeo.setAttribute('color', new THREE.BufferAttribute(waveCol, 3));
-    const wavePoints = new THREE.Points(
-      waveGeo,
-      new THREE.PointsMaterial({
-        size: 0.16,
-        map: texRed,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.72,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
-    scene.add(wavePoints);
-
-    // 3. Ambient Cyber Particle Depth Field
-    const sparkCount = isMobile() ? 110 : 280;
-    const sparkPos = new Float32Array(sparkCount * 3);
-    const sparkCol = new Float32Array(sparkCount * 3);
-    for (let i = 0; i < sparkCount; i++) {
-      sparkPos[i * 3] = (Math.random() - 0.5) * 34;
-      sparkPos[i * 3 + 1] = (Math.random() - 0.5) * 22;
-      sparkPos[i * 3 + 2] = -3 - Math.random() * 18;
-      const col = i % 2 === 0 ? cBlue : cRed;
-      sparkCol[i * 3] = col.r;
-      sparkCol[i * 3 + 1] = col.g;
-      sparkCol[i * 3 + 2] = col.b;
-    }
-    const sparkGeo = new THREE.BufferGeometry();
-    sparkGeo.setAttribute('position', new THREE.BufferAttribute(sparkPos, 3));
-    sparkGeo.setAttribute('color', new THREE.BufferAttribute(sparkCol, 3));
-    const sparkField = new THREE.Points(
-      sparkGeo,
-      new THREE.PointsMaterial({
-        size: 0.14,
-        map: texBlue,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.65,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
-    scene.add(sparkField);
-
-    // GSAP ScrollTrigger Parallax State
-    const scrollProxy = { p: 0 };
+    // Scroll Progress State (0..5 synced via GSAP ScrollTrigger)
+    const stageState = { value: 0 };
     let stInst = null;
     if (!REDUCED_MOTION && global.gsap && global.ScrollTrigger) {
       global.gsap.registerPlugin(global.ScrollTrigger);
-      stInst = global.gsap.to(scrollProxy, {
-        p: 1,
+      stInst = global.gsap.to(stageState, {
+        value: 5,
         ease: 'none',
         scrollTrigger: {
           trigger: document.body,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 1.15
+          scrub: 1.05
         }
       });
     }
@@ -250,10 +278,6 @@
     }
     window.addEventListener('pointermove', onMove, { passive: true });
 
-    let baseX = 2.9;
-    let baseY = 0.25;
-    let baseScale = 1;
-
     function onResize() {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -261,76 +285,87 @@
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(w, h, false);
-
-      if (w >= 920) {
-        baseX = 2.9;
-        baseY = 0.25;
-        baseScale = 1;
-      } else {
-        baseX = 0;
-        baseY = -1.6;
-        baseScale = 0.72;
-      }
     }
     onResize();
     window.addEventListener('resize', onResize);
 
     const clock = new THREE.Clock();
+    const tmpColA = new THREE.Color();
+    const tmpColB = new THREE.Color();
     let rafId = 0;
+    let smoothVelocity = 0;
 
     function animate() {
       rafId = requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      const sp = scrollProxy.p;
+      const stage = Math.max(0, Math.min(5, stageState.value));
+      const idxA = Math.floor(stage);
+      const idxB = Math.min(5, idxA + 1);
+      const blend = stage - idxA;
 
       mx += (tmx - mx) * 0.055;
       my += (tmy - my) * 0.055;
 
+      const rawVel = typeof getLenisVelocity === 'function' ? getLenisVelocity() : 0;
+      smoothVelocity += (Math.min(28, Math.abs(rawVel)) * 0.02 - smoothVelocity) * 0.08;
+
       if (!REDUCED_MOTION) {
-        camera.position.x = mx * 0.55;
-        camera.position.y = 0.5 - my * 0.4 - sp * 1.4;
-        camera.position.z = 12.2 - Math.sin(sp * Math.PI) * 2.1;
-        camera.lookAt(0, -sp * 0.85, -1.2);
+        // Position & Scale Choreography per Desktop / Mobile + Section
+        const isDesktop = window.innerWidth >= 920;
+        const targetX = isDesktop ? 2.85 * Math.cos(stage * Math.PI * 0.45) : 0;
+        const targetY = (isDesktop ? 0.1 : -1.55) + Math.sin(t * 0.9) * 0.14;
+        const targetZ = isDesktop ? -Math.sin((stage / 5) * Math.PI) * 1.8 : -1.6;
+        morphGroup.position.set(targetX, targetY, targetZ);
+        morphGroup.scale.setScalar(isDesktop ? 1 : 0.72);
 
-        coreGroup.position.x = baseX - sp * (window.innerWidth >= 920 ? 5.0 : 0);
-        coreGroup.position.y = baseY + Math.sin(t * 0.9) * 0.16 - sp * 1.2;
-        coreGroup.position.z = -sp * 3.8;
-        coreGroup.scale.setScalar(baseScale * (1 - sp * 0.28));
+        morphGroup.rotation.y = t * 0.18 + mx * 0.48 + stage * 0.75 + smoothVelocity * 0.4;
+        morphGroup.rotation.x = Math.sin(t * 0.35) * 0.14 + my * 0.28;
+        companionCage.rotation.z -= 0.004;
+        companionCage.rotation.x += 0.003;
+        ringA.rotation.z += 0.0035;
+        ringB.rotation.z -= 0.0028;
 
-        coreGroup.rotation.y = t * 0.16 + mx * 0.45 + sp * Math.PI;
-        coreGroup.rotation.x = Math.sin(t * 0.3) * 0.12 + my * 0.28;
-        knotMesh.rotation.z -= 0.003;
-        icosaShell.rotation.y -= 0.0025;
+        // Morph vertex positions + colors between consecutive 3D sculptures
+        const pAttr = morphGeo.attributes.position;
+        const cAttr = morphGeo.attributes.color;
+        const posA = shapes[idxA];
+        const posB = shapes[idxB];
+        const colA = colors[idxA];
+        const colB = colors[idxB];
 
-        gyroRings.forEach((r) => {
-          r.mesh.rotation.x += r.sx;
-          r.mesh.rotation.y += r.sy;
-        });
+        const warpBoost = 1 + smoothVelocity * 0.45;
+        for (let i = 0; i < count; i++) {
+          const i3 = i * 3;
+          const x = (posA[i3] + (posB[i3] - posA[i3]) * blend) * warpBoost;
+          const y = posA[i3 + 1] + (posB[i3 + 1] - posA[i3 + 1]) * blend;
+          const z = (posA[i3 + 2] + (posB[i3 + 2] - posA[i3 + 2]) * blend) * warpBoost;
 
-        // Undulating 3D Perspective Particle Wave
-        const wAttr = waveGeo.attributes.position;
-        let k = 0;
-        for (let ix = 0; ix < cols; ix++) {
-          for (let iz = 0; iz < rows; iz++) {
-            const wy =
-              -3.85 +
-              Math.sin((ix + t * 1.35) * 0.36) * 0.54 +
-              Math.cos((iz + t * 1.1) * 0.38) * 0.48;
-            wAttr.setY(k, wy);
-            k++;
-          }
+          pAttr.setXYZ(i, x, y + Math.sin(t * 1.4 + i * 0.05) * 0.05, z);
+          cAttr.setXYZ(
+            i,
+            colA[i3] + (colB[i3] - colA[i3]) * blend,
+            colA[i3 + 1] + (colB[i3 + 1] - colA[i3 + 1]) * blend,
+            colA[i3 + 2] + (colB[i3 + 2] - colA[i3 + 2]) * blend
+          );
         }
-        wAttr.needsUpdate = true;
-        wavePoints.rotation.y = sp * 0.25 + mx * 0.06;
+        pAttr.needsUpdate = true;
+        cAttr.needsUpdate = true;
 
-        sparkField.rotation.y = t * 0.015 + mx * 0.05;
+        // Morph companion wireframe + ring colors
+        tmpColA.copy(palettes[idxA][0]).lerp(palettes[idxB][0], blend);
+        tmpColB.copy(palettes[idxA][1]).lerp(palettes[idxB][1], blend);
+        wireframeMat.color.copy(tmpColA);
+        ringMatA.color.copy(tmpColB);
+        ringMatB.color.copy(tmpColA);
+
+        starField.rotation.y = t * 0.015 + mx * 0.04;
       }
 
       renderer.render(scene, camera);
     }
     animate();
 
-    return function disposeCyberWarp() {
+    return function disposeMorphScene() {
       cancelAnimationFrame(rafId);
       if (stInst) stInst.kill();
       window.removeEventListener('pointermove', onMove);
@@ -340,5 +375,5 @@
   }
 
   global.PortfolioModules = global.PortfolioModules || {};
-  global.PortfolioModules.threeScene = { initCyberWarpScene };
+  global.PortfolioModules.threeScene = { initMorphing3DUniverse };
 })(window);

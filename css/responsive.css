@@ -171,12 +171,16 @@
     gap: 12px;
   }
 
-  /* Neat compact mobile cards for all 9 projects & certificates */
   .projects-grid,
   .certs-grid,
   .form-row {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
+  }
+
+  .cert-card {
+    padding: 16px;
+    gap: 12px;
   }
 
   .project-media {

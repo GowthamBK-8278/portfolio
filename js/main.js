@@ -21,7 +21,7 @@
       secondaryBtnText: 'Get In Touch',
       resumeBtnText: 'Resume',
       resumePath: 'assets/Gowtham_B_Resume.pdf',
-      profileImage: 'assets/images/profile_cyberpunk.png',
+      profileImage: 'assets/images/profile_prism.png',
       floatingCards: [
         { icon: 'fab fa-python', text: 'Python' },
         { icon: 'fas fa-chart-bar', text: 'Data Science' },
@@ -53,11 +53,11 @@
       toolsTitle: 'Tools & Platforms',
       libsTitle: 'Libraries & Frameworks',
       languages: [
-        { name: 'Python', percent: 90, level: 'Expert', color: '#00D4FF' },
-        { name: 'SQL', percent: 78, level: 'Advanced', color: '#FF1E4D' },
+        { name: 'Python', percent: 90, level: 'Expert', color: '#00E5FF' },
+        { name: 'SQL', percent: 78, level: 'Advanced', color: '#7C5CFC' },
         { name: 'HTML', percent: 85, level: 'Expert', color: '#38BDF8' },
-        { name: 'CSS', percent: 80, level: 'Advanced', color: '#F43F5E' },
-        { name: 'JavaScript', percent: 75, level: 'Proficient', color: '#818CF8' }
+        { name: 'CSS', percent: 80, level: 'Advanced', color: '#10B981' },
+        { name: 'JavaScript', percent: 75, level: 'Proficient', color: '#F59E0B' }
       ],
       tools: [
         { name: 'Jupyter', desc: 'Data Exploration', icon: 'fas fa-book', color: '#F59E0B' },
@@ -168,16 +168,16 @@
       }
     ],
     certificates: [
-      { title: 'Data Analytics Webinar', issuer: 'Brand Monk Academy • NSDC', date: 'Nov 11, 2026', image: 'certs/brandmonk_data_analytics.jpg' },
-      { title: 'HACKDAY 1.0', issuer: 'DECODEP × GO.HUB × Unstop', date: 'Sep 20, 2026', image: 'certs/hackday_decodep.jpg' },
-      { title: 'AWS & DevOps', issuer: 'Mastermind Learning Solution', date: 'May 24, 2026', image: 'certs/aws_devops.png' },
-      { title: 'Smart City Hackathon', issuer: 'AI Autonomous Smart Cities', date: 'March 2026', image: 'certs/smart_city.png' },
-      { title: 'Data Analyst Bootcamp', issuer: 'NoviTech R&D Pvt. Ltd.', date: 'March 21, 2026', image: 'certs/data_analyst_novitech.png' },
-      { title: 'AIVORA - 2K26', issuer: 'PA College of Engineering', date: 'March 12, 2026', image: 'certs/aivora_symposium.png' },
-      { title: 'SRISHTA - 2026', issuer: 'Sasurie Group Tech Fest', date: 'Feb 26-27, 2026', image: 'certs/srishta_fest.png' },
-      { title: 'DS & ML Webinar', issuer: 'GUVI | HCL Technologies', date: 'Feb 6, 2026', image: 'certs/guvi_hcl_webinar.jpg' },
-      { title: 'Data Science Internship', issuer: 'Brainery Spot Technology', date: 'Dec 16-30, 2025', image: 'certs/brainery_ds_internship.png' },
-      { title: 'AI Agent Builder', issuer: 'BotCampus AI Workshop', date: 'Nov 15, 2025', image: 'certs/ai_agent_workshop.jpg' }
+      { title: 'Data Analytics Webinar', issuer: 'Brand Monk Academy • NSDC', date: 'Nov 11, 2026', image: 'certs/brandmonk_data_analytics.jpg', icon: 'fas fa-chart-pie', color: '#EC4899' },
+      { title: 'HACKDAY 1.0', issuer: 'DECODEP × GO.HUB × Unstop', date: 'Sep 20, 2026', image: 'certs/hackday_decodep.jpg', icon: 'fas fa-trophy', color: '#F59E0B' },
+      { title: 'AWS & DevOps', issuer: 'Mastermind Learning Solution', date: 'May 24, 2026', image: 'certs/aws_devops.png', icon: 'fab fa-aws', color: '#FF9900' },
+      { title: 'Smart City Hackathon', issuer: 'AI Autonomous Smart Cities', date: 'March 2026', image: 'certs/smart_city.png', icon: 'fas fa-city', color: '#00D4FF' },
+      { title: 'Data Analyst Bootcamp', issuer: 'NoviTech R&D Pvt. Ltd.', date: 'March 21, 2026', image: 'certs/data_analyst_novitech.png', icon: 'fas fa-chart-line', color: '#4CAF50' },
+      { title: 'AIVORA - 2K26', issuer: 'PA College of Engineering', date: 'March 12, 2026', image: 'certs/aivora_symposium.png', icon: 'fas fa-graduation-cap', color: '#FF5722' },
+      { title: 'SRISHTA - 2026', issuer: 'Sasurie Group Tech Fest', date: 'Feb 26-27, 2026', image: 'certs/srishta_fest.png', icon: 'fas fa-award', color: '#9C27B0' },
+      { title: 'DS & ML Webinar', issuer: 'GUVI | HCL Technologies', date: 'Feb 6, 2026', image: 'certs/guvi_hcl_webinar.jpg', icon: 'fas fa-chalkboard-teacher', color: '#2196F3' },
+      { title: 'Data Science Internship', issuer: 'Brainery Spot Technology', date: 'Dec 16-30, 2025', image: 'certs/brainery_ds_internship.png', icon: 'fas fa-briefcase', color: '#3F51B5' },
+      { title: 'AI Agent Builder', issuer: 'BotCampus AI Workshop', date: 'Nov 15, 2025', image: 'certs/ai_agent_workshop.jpg', icon: 'fas fa-robot', color: '#E91E63' }
     ],
     certsMeta: {
       sectionTag: 'Achievements',
@@ -227,7 +227,13 @@
     'fa-superscript': 'sigma',
     'fa-table': 'table-2',
     'fa-chart-line': 'line-chart',
-    'fa-fire': 'flame'
+    'fa-fire': 'flame',
+    'fa-trophy': 'trophy',
+    'fa-aws': 'cloud',
+    'fa-city': 'building-2',
+    'fa-award': 'award',
+    'fa-chalkboard-teacher': 'presentation',
+    'fa-briefcase': 'briefcase'
   };
 
   function mapIconName(faClass, fallback) {
@@ -312,8 +318,13 @@
     const resumeBtn = document.getElementById('resumeNavBtn');
     if (resumeBtn && data.hero.resumePath) resumeBtn.setAttribute('href', data.hero.resumePath);
     const heroPortrait = document.getElementById('heroPortrait');
-    if (heroPortrait && data.hero.profileImage && data.hero.profileImage !== 'assets/images/profile_cutout.png') {
-      heroPortrait.src = data.hero.profileImage;
+    const customImg =
+      data.hero.profileImage &&
+      data.hero.profileImage !== 'assets/images/profile_cutout.png' &&
+      data.hero.profileImage !== 'assets/images/profile_cyberpunk.png' &&
+      data.hero.profileImage !== 'assets/images/profile_upside_down.png';
+    if (heroPortrait) {
+      heroPortrait.src = customImg ? data.hero.profileImage : 'assets/images/profile_prism.png';
     }
 
     const chipsEl = document.getElementById('heroFloatChips');
@@ -485,10 +496,16 @@
       certsGrid.innerHTML = data.certificates
         .map(
           (c, idx) => `
-        <button type="button" class="cert-card glass-card spotlight-card" data-cert-index="${idx}">
+        <button type="button" class="cert-card glass-card spotlight-card" data-cert-index="${idx}" style="--cert-color: ${escapeAttr(c.color || '#00E5FF')}">
+          <div class="cert-card-top">
+            <div class="cert-icon-badge">
+              <i data-lucide="${escapeAttr(mapIconName(c.icon, 'award'))}"></i>
+            </div>
+            <span class="cert-date-pill">${escapeHtml(c.date)}</span>
+          </div>
           <div class="cert-thumb">
             <img src="${escapeAttr(c.image)}" alt="${escapeAttr(c.title)} certificate" loading="lazy" />
-            <span class="cert-date-pill">${escapeHtml(c.date)}</span>
+            <span class="cert-verified-pill"><i data-lucide="eye"></i> View Certificate</span>
           </div>
           <div class="cert-body">
             <h3>${escapeHtml(c.title)}</h3>
@@ -949,7 +966,10 @@
     let disposeScene = () => {};
     try {
       if (modules.threeScene) {
-        disposeScene = modules.threeScene.initCyberWarpScene(document.getElementById('bgCanvas'));
+        disposeScene = modules.threeScene.initMorphing3DUniverse(
+          document.getElementById('bgCanvas'),
+          () => scrollCtrl.getVelocity()
+        );
       }
     } catch (err) {
       console.warn('Three.js initialization skipped:', err);

@@ -48,6 +48,28 @@
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
       });
 
+      // Dynamic Section Palette Morphing (matches Three.js 6 morph sculptures)
+      const sectionThemes = [
+        { id: '#home', a1: '#00E5FF', a2: '#7C5CFC' },
+        { id: '#about', a1: '#10B981', a2: '#00E5FF' },
+        { id: '#skills', a1: '#6366F1', a2: '#F59E0B' },
+        { id: '#projects', a1: '#EC4899', a2: '#00D4FF' },
+        { id: '#certificates', a1: '#F59E0B', a2: '#7C5CFC' },
+        { id: '#contact', a1: '#00E5FF', a2: '#10B981' }
+      ];
+      const rootEl = document.documentElement;
+      sectionThemes.forEach((theme) => {
+        const targetSec = document.querySelector(theme.id);
+        if (!targetSec) return;
+        ScrollTrigger.create({
+          trigger: targetSec,
+          start: 'top 55%',
+          end: 'bottom 45%',
+          onEnter: () => gsap.to(rootEl, { '--accent-1': theme.a1, '--accent-2': theme.a2, duration: 0.65, ease: 'power2.out' }),
+          onEnterBack: () => gsap.to(rootEl, { '--accent-1': theme.a1, '--accent-2': theme.a2, duration: 0.65, ease: 'power2.out' })
+        });
+      });
+
       // 2. Hero Entrance & Masked Title Text Reveal
       gsap.from('.hero .reveal-line', {
         yPercent: 105,
