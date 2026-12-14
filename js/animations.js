@@ -3,10 +3,10 @@
 
   /**
    * Initializes:
-   * 1. Multi-layer Parallax Scrolling (.skyline-far, .skyline-near, .parallax-hero-portrait, .cyber-horizon-grid)
-   * 2. GSAP ScrollTrigger section & component animations
+   * 1. Multi-layer Parallax Scrolling & Section-Shifting Palettes
+   * 2. GSAP ScrollTrigger Outside-to-Inside Scroll Convergence for every section
    * 3. Masked Slide-Up Text Reveals (.reveal-line inside .reveal-clip)
-   * 4. Cinematic Section Transitions
+   * 4. Animated Circular Skill Ring Gauges
    * 5. 3D Card Tilt, Neon Spotlight Tracking & Magnetic Buttons
    */
   function initAnimations() {
@@ -21,6 +21,9 @@
     }
 
     if (!prefersReduced && gsap && ScrollTrigger) {
+      const isMobile = window.innerWidth < 768;
+      const slideDist = isMobile ? 48 : 115;
+
       // 1. Multi-Speed Parallax Scrolling Layers
       gsap.to('.parallax-layer-slow', {
         yPercent: -16,
@@ -48,7 +51,7 @@
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
       });
 
-      // Dynamic Section Palette Morphing (matches Three.js 6 morph sculptures)
+      // Dynamic Section Palette Morphing
       const sectionThemes = [
         { id: '#home', a1: '#00E5FF', a2: '#7C5CFC' },
         { id: '#about', a1: '#10B981', a2: '#00E5FF' },
@@ -88,71 +91,135 @@
         clearProps: 'transform,opacity'
       });
 
-      // 3. Cinematic Website Section Transitions & Masked Heading Text Reveals
+      // 3. Whole-Section Outside-to-Inside Scrub Convergence on Scroll
       document.querySelectorAll('main .section').forEach((sec) => {
-        gsap.from(sec, {
-          scale: 0.97,
-          y: 32,
-          opacity: 0.3,
-          duration: 0.85,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 90%',
-            end: 'top 45%',
-            once: true
+        gsap.fromTo(
+          sec,
+          { scale: 1.045, y: 42, opacity: 0.22 },
+          {
+            scale: 1,
+            y: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 95%',
+              end: 'top 52%',
+              scrub: 0.75
+            }
           }
-        });
+        );
       });
 
+      // Section Headers glide inward cleanly on scroll
       document.querySelectorAll('.section .section-header').forEach((header) => {
         const line = header.querySelector('.reveal-line');
         const kicker = header.querySelector('.section-kicker');
         const sub = header.querySelector('.section-sub');
 
         if (kicker) {
-          gsap.from(kicker, {
-            x: -22,
-            opacity: 0,
-            duration: 0.6,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: header, start: 'top 86%', once: true }
-          });
+          gsap.fromTo(
+            kicker,
+            { x: -slideDist * 0.55, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: header, start: 'top 92%', end: 'top 56%', scrub: 0.7 }
+            }
+          );
         }
         if (line) {
-          gsap.from(line, {
-            yPercent: 110,
-            opacity: 0,
-            duration: 0.82,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: header, start: 'top 86%', once: true }
-          });
+          gsap.fromTo(
+            line,
+            { yPercent: 105, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: header, start: 'top 92%', end: 'top 56%', scrub: 0.7 }
+            }
+          );
         }
         if (sub) {
-          gsap.from(sub, {
-            y: 16,
-            opacity: 0,
-            duration: 0.65,
-            delay: 0.12,
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: header, start: 'top 86%', once: true }
-          });
+          gsap.fromTo(
+            sub,
+            { x: slideDist * 0.4, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: header, start: 'top 90%', end: 'top 55%', scrub: 0.7 }
+            }
+          );
         }
       });
 
-      // 4. Content Blocks ScrollTrigger Animations
-      gsap.from('.about-narrative, .pillar-card', {
-        y: 28,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.12,
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.about-grid', start: 'top 84%', once: true }
+      // Helper for Outside-to-Inside Grid Convergence (left items from left, right from right, middle inward)
+      function animateOutsideInGrid(selector, triggerSelector) {
+        const items = Array.from(document.querySelectorAll(selector));
+        if (!items.length) return;
+        const triggerEl = document.querySelector(triggerSelector) || items[0];
+
+        items.forEach((item, idx) => {
+          let fromX = 0;
+          let fromY = 36;
+          if (isMobile) {
+            fromX = idx % 2 === 0 ? -slideDist : slideDist;
+            fromY = 24;
+          } else {
+            const col = idx % 3;
+            if (col === 0) fromX = -slideDist;
+            else if (col === 2) fromX = slideDist;
+            else fromY = 54;
+          }
+
+          gsap.fromTo(
+            item,
+            { x: fromX, y: fromY, scale: 0.92, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: isMobile ? item : triggerEl,
+                start: 'top 94%',
+                end: isMobile ? 'top 62%' : 'top 50%',
+                scrub: 0.8
+              }
+            }
+          );
+        });
+      }
+
+      // 4A. About: Narrative from Left Outside, Pillars from Right Outside -> Inward
+      gsap.fromTo(
+        '.about-narrative',
+        { x: -slideDist, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '.about-grid', start: 'top 94%', end: 'top 48%', scrub: 0.85 }
+        }
+      );
+
+      document.querySelectorAll('.pillar-card').forEach((card, idx) => {
+        gsap.fromTo(
+          card,
+          { x: slideDist + idx * 24, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: '.about-grid', start: 'top 92%', end: 'top 46%', scrub: 0.85 }
+          }
+        );
       });
 
+      // 4B. Skills: Circular Ring Gauges & Tools/Libraries converge Outside -> Inward
       document.querySelectorAll('.ring-fg').forEach((circle) => {
         const targetOffset = Number(circle.dataset.targetOffset || 0);
         const total = Number(circle.dataset.circumference || 214);
@@ -168,60 +235,79 @@
         );
       });
 
-      gsap.from('.lang-card', {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.lang-grid', start: 'top 85%', once: true }
+      document.querySelectorAll('.lang-card').forEach((card, idx, list) => {
+        const mid = (list.length - 1) / 2;
+        const offsetX = idx === mid ? 0 : idx < mid ? -slideDist : slideDist;
+        gsap.fromTo(
+          card,
+          { x: offsetX, y: idx === mid ? 45 : 22, scale: 0.9, opacity: 0 },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: '.lang-grid', start: 'top 94%', end: 'top 52%', scrub: 0.8 }
+          }
+        );
       });
 
-      gsap.from('.tools-grid .tool-card', {
-        y: 22,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.06,
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.tools-grid', start: 'top 86%', once: true }
+      document.querySelectorAll('.tools-grid .tool-card').forEach((card, idx) => {
+        const fromX = isMobile ? (idx % 2 === 0 ? -slideDist : slideDist) : idx % 4 < 2 ? -slideDist : slideDist;
+        gsap.fromTo(
+          card,
+          { x: fromX, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: '.tools-grid', start: 'top 94%', end: 'top 52%', scrub: 0.8 }
+          }
+        );
       });
 
-      gsap.from('.libs-grid .tool-card', {
-        y: 22,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.07,
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.libs-grid', start: 'top 86%', once: true }
+      document.querySelectorAll('.libs-grid .tool-card').forEach((card, idx, list) => {
+        const mid = (list.length - 1) / 2;
+        const fromX = isMobile ? (idx % 2 === 0 ? -slideDist : slideDist) : idx === mid ? 0 : idx < mid ? -slideDist : slideDist;
+        gsap.fromTo(
+          card,
+          { x: fromX, y: fromX === 0 ? 40 : 0, opacity: 0 },
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: '.libs-grid', start: 'top 94%', end: 'top 52%', scrub: 0.8 }
+          }
+        );
       });
 
-      gsap.from('.project-card:not(.is-hidden-extra)', {
-        y: 36,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.11,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.projects-grid', start: 'top 85%', once: true }
-      });
+      // 4C. Projects & Certificates: Converge Outside -> Inward on Scroll
+      animateOutsideInGrid('.project-card:not(.is-hidden-extra)', '.projects-grid');
+      animateOutsideInGrid('.cert-card', '.certs-grid');
 
-      gsap.from('.cert-card', {
-        y: 26,
-        opacity: 0,
-        duration: 0.62,
-        stagger: 0.06,
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.certs-grid', start: 'top 86%', once: true }
-      });
+      // 4D. Contact: Info Cards from Left Outside, Form from Right Outside -> Inward
+      gsap.fromTo(
+        '.contact-info-col',
+        { x: -slideDist, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '.contact-grid', start: 'top 94%', end: 'top 48%', scrub: 0.85 }
+        }
+      );
 
-      gsap.from('.contact-grid > *', {
-        y: 28,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.14,
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '.contact-grid', start: 'top 86%', once: true }
-      });
+      gsap.fromTo(
+        '.contact-form',
+        { x: slideDist, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '.contact-grid', start: 'top 94%', end: 'top 48%', scrub: 0.85 }
+        }
+      );
     }
 
     function bindTiltAndSpotlight(cards) {
@@ -277,11 +363,16 @@
       animateExtraProjects(cards) {
         bindTiltAndSpotlight(cards);
         if (!prefersReduced && gsap && cards.length) {
-          gsap.fromTo(
-            cards,
-            { y: 28, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.58, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' }
-          );
+          const dist = window.innerWidth < 768 ? 48 : 95;
+          cards.forEach((card, i) => {
+            const col = i % 3;
+            const fromX = col === 0 ? -dist : col === 2 ? dist : 0;
+            gsap.fromTo(
+              card,
+              { x: fromX, y: fromX === 0 ? 34 : 0, scale: 0.92, opacity: 0 },
+              { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.65, delay: i * 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+            );
+          });
         }
         if (ScrollTrigger) ScrollTrigger.refresh();
       },

@@ -177,7 +177,12 @@ button {
   position: relative;
   padding: var(--section-pad) 0;
   z-index: 2;
+  overflow-x: hidden;
   will-change: transform, opacity;
+}
+
+main {
+  overflow-x: hidden;
 }
 
 .section-tinted {
