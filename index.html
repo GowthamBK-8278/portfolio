@@ -3,43 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gowtham | AI &amp; Data Science Developer</title>
-  <meta name="description" content="Portfolio of Gowtham — B.Tech Artificial Intelligence and Data Science student, Python developer, and machine learning enthusiast." />
+  <title id="docTitle">Gowtham.B | Data Analyst &amp; AI/DS Student</title>
+  <meta name="description" content="Portfolio of Gowtham.B — 3rd Year B.Tech Artificial Intelligence & Data Science student, Python developer, Data Analyst, and Machine Learning enthusiast." />
   <meta name="google-site-verification" content="C7TuI2h7FKJhM6YFlwU92LmL7B4W1dix-Stkj20ZPCM" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/animations.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
+  <!-- Fixed Three.js 3D Cyber Gyroscope & Perspective Warp Canvas -->
+  <canvas class="bg-canvas" id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Multi-Speed Parallax Neon Blue & Red Cyber Atmospheric Layers -->
+  <div class="cyber-ambient" aria-hidden="true">
+    <div class="cyber-glow cyber-glow-blue"></div>
+    <div class="cyber-glow cyber-glow-red"></div>
+    <div class="cyber-horizon-grid"></div>
+    <div class="cyber-beam cyber-beam-blue parallax-layer-slow"></div>
+    <div class="cyber-beam cyber-beam-red parallax-layer-fast"></div>
+    <div class="cyber-orb-ring cyber-ring-left parallax-layer-slow"></div>
+    <div class="cyber-orb-ring cyber-ring-right parallax-layer-fast"></div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (Desktop fine pointers) -->
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <!-- ===== NAVIGATION ===== -->
+  <!-- ===== FIXED GLASS NAVBAR ===== -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand-logo">
-        <span>GOWTHAM</span>
+      <a href="#home" class="brand-logo" aria-label="Gowtham.B Home">
+        <span class="brand-mark" id="navLogoText">GB</span>
         <span class="brand-dot" aria-hidden="true"></span>
       </a>
 
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active" data-nav-idx="0">Home</a></li>
+          <li><a href="#about" class="nav-link" data-nav-idx="1">About</a></li>
+          <li><a href="#skills" class="nav-link" data-nav-idx="2">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-nav-idx="3">Projects</a></li>
+          <li><a href="#certificates" class="nav-link" data-nav-idx="4">Certificates</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-idx="5">Contact</a></li>
+        </ul>
+      </nav>
 
       <div class="nav-actions">
-        <a href="assets/Gowtham_B_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-resume-btn" id="resumeNavBtn">
+        <a href="assets/Gowtham_B_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm nav-resume-btn" id="resumeNavBtn">
           <i data-lucide="file-text"></i>
-          <span>Resume</span>
+          <span id="resumeNavLabel">Resume</span>
         </a>
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
@@ -51,291 +69,268 @@
   </header>
 
   <main>
-    <!-- ===== HERO SECTION ===== -->
+    <!-- ===== 1. HERO SECTION ===== -->
     <section class="hero" id="home">
-      <div class="hero-backdrop" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-glow hero-glow-violet"></div>
-        <div class="hero-glow hero-glow-blue"></div>
-      </div>
-
-      <canvas class="hero-canvas" id="heroCanvas" aria-label="Interactive 3D neural network sphere"></canvas>
-
       <div class="container hero-layout">
         <div class="hero-content">
-          <p class="hero-eyebrow hero-anim">HELLO, I'M GOWTHAM</p>
-          <h1 class="hero-title hero-anim">
-            Building Intelligent<br />
-            <span class="text-gradient">Digital Experiences.</span>
+          <div class="hero-badge hero-anim">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            <span id="heroBadgeText">Welcome to my Portfolio</span>
+          </div>
+
+          <h1 class="hero-title reveal-clip hero-anim">
+            <span class="reveal-line">
+              <span id="heroGreetingPrefix">Hi, I'm </span>
+              <span class="text-cyber" id="heroName">Gowtham.B</span>
+            </span>
           </h1>
-          <p class="hero-description hero-anim">
-            I'm an aspiring AI &amp; Data Science developer passionate about building intelligent applications, exploring machine learning, and transforming ideas into practical solutions.
+
+          <p class="hero-typing hero-anim">
+            <span id="heroTypingStatic">Aspiring </span>
+            <span class="typed-word" id="typedRole">Data Analyst</span>
+            <span class="typed-caret" aria-hidden="true">|</span>
           </p>
+
+          <p class="hero-desc hero-anim" id="heroDesc">
+            B.Tech AI &amp; Data Science &bull; 3rd Year &bull; Passionate about turning data into insights
+          </p>
+
           <div class="hero-cta hero-anim">
-            <a href="#projects" class="btn btn-primary">
-              <span>Explore My Work</span>
+            <a href="#projects" class="btn btn-primary btn-magnetic">
+              <span id="heroPrimaryBtnText">View My Work</span>
               <i data-lucide="arrow-right"></i>
             </a>
-            <a href="#contact" class="btn btn-ghost">
-              <span>Let's Connect</span>
+            <a href="#contact" class="btn btn-glass btn-magnetic">
+              <span id="heroSecondaryBtnText">Get In Touch</span>
+              <i data-lucide="send"></i>
             </a>
-          </div>
-          <div class="hero-status hero-anim">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Currently Learning &nbsp;|&nbsp; Building &nbsp;|&nbsp; Exploring AI</span>
           </div>
         </div>
 
-        <div class="hero-visual-spacer" aria-hidden="true"></div>
+        <!-- Freestanding Portrait in Hero Right Side with Neon Blue & Red Rim Glow -->
+        <div class="hero-visual hero-anim parallax-hero-portrait">
+          <div class="portrait-halo-blue" aria-hidden="true"></div>
+          <div class="portrait-halo-red" aria-hidden="true"></div>
+          <div class="portrait-ring" aria-hidden="true"></div>
+          <img
+            src="assets/images/profile_cyberpunk.png"
+            alt="Gowtham.B portrait"
+            class="hero-portrait"
+            id="heroPortrait"
+          />
+          <div class="hero-float-chips" id="heroFloatChips" aria-hidden="true"></div>
+        </div>
       </div>
 
-      <a href="#about" class="scroll-indicator" aria-label="Scroll down to About section">
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
         <span>Scroll</span>
         <span class="scroll-line" aria-hidden="true"></span>
       </a>
     </section>
 
-    <!-- ===== ABOUT SECTION ===== -->
-    <section class="section section-alt" id="about">
+    <!-- ===== 2. ABOUT SECTION ===== -->
+    <section class="section" id="about">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">About Me</span>
-          <h2 class="section-heading">Curiosity drives <span class="text-gradient">innovation.</span></h2>
+          <span class="section-kicker" id="aboutTag">Who I Am</span>
+          <h2 class="section-heading reveal-clip">
+            <span class="reveal-line">
+              <span id="aboutTitlePrefix">About </span>
+              <span class="text-cyber" id="aboutTitleAccent">Me</span>
+            </span>
+          </h2>
         </div>
 
         <div class="about-grid">
-          <div class="about-copy">
-            <p class="about-lead">
-              I'm a B.Tech Artificial Intelligence and Data Science student focused on understanding data deeply and turning technical curiosity into practical software solutions.
-            </p>
-            <p>
-              Across Python, SQL, and modern web development, I enjoy experimenting with machine learning fundamentals, automated data workflows, and clean digital interfaces. Every project is an opportunity to bridge analytical thinking with real-world usability.
-            </p>
-
-            <div class="about-profile-row">
-              <img src="assets/images/profile_cutout.png" alt="Gowtham portrait" class="about-portrait" loading="lazy" />
-              <div class="about-interests" aria-label="Areas of interest">
-                <span class="interest-pill">Artificial Intelligence</span>
-                <span class="interest-pill">Machine Learning</span>
-                <span class="interest-pill">Data Science</span>
-                <span class="interest-pill">Python Development</span>
-                <span class="interest-pill">Data Analytics</span>
-                <span class="interest-pill">Web Development</span>
-                <span class="interest-pill">Intelligent Applications</span>
-              </div>
-            </div>
+          <div class="about-narrative glass-card">
+            <p class="about-lead" id="aboutP1"></p>
+            <p id="aboutP2"></p>
+            <p id="aboutP3"></p>
           </div>
 
-          <div class="kinetic-column" aria-hidden="true">
-            <span class="kinetic-word is-active">AI</span>
-            <span class="kinetic-word">DATA</span>
-            <span class="kinetic-word">CODE</span>
-            <span class="kinetic-word">INNOVATION</span>
-          </div>
+          <div class="about-pillars" id="aboutPillars"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SKILLS SECTION ===== -->
-    <section class="section" id="skills">
+    <!-- ===== 3. SKILLS SECTION ===== -->
+    <section class="section section-tinted" id="skills">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Capabilities</span>
-          <h2 class="section-heading">Tools I use to bring <span class="text-gradient">ideas to life.</span></h2>
+          <span class="section-kicker" id="skillsTag">What I Know</span>
+          <h2 class="section-heading reveal-clip">
+            <span class="reveal-line">
+              <span id="skillsTitlePrefix">My </span>
+              <span class="text-cyber" id="skillsTitleAccent">Skills</span>
+            </span>
+          </h2>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-category-card">
-            <div class="skill-cat-head">
-              <div class="skill-cat-icon"><i data-lucide="terminal"></i></div>
-              <h3>Programming</h3>
-            </div>
-            <div class="skill-items">
-              <span class="skill-pill"><i data-lucide="code-2"></i> Python</span>
-              <span class="skill-pill"><i data-lucide="coffee"></i> Java</span>
-              <span class="skill-pill"><i data-lucide="braces"></i> JavaScript</span>
-              <span class="skill-pill"><i data-lucide="database"></i> SQL</span>
-            </div>
-          </article>
+        <!-- Programming Languages (Animated SVG Ring Gauges) -->
+        <div class="skill-block">
+          <h3 class="skill-block-title">
+            <i data-lucide="code-2"></i>
+            <span id="skillsLangTitle">Programming Languages</span>
+          </h3>
+          <div class="lang-grid" id="langSkillsGrid"></div>
+        </div>
 
-          <article class="skill-category-card">
-            <div class="skill-cat-head">
-              <div class="skill-cat-icon"><i data-lucide="layout"></i></div>
-              <h3>Frontend</h3>
-            </div>
-            <div class="skill-items">
-              <span class="skill-pill"><i data-lucide="file-code-2"></i> HTML</span>
-              <span class="skill-pill"><i data-lucide="palette"></i> CSS</span>
-              <span class="skill-pill"><i data-lucide="sparkles"></i> JavaScript</span>
-            </div>
-          </article>
+        <!-- Tools & Platforms -->
+        <div class="skill-block">
+          <h3 class="skill-block-title">
+            <i data-lucide="wrench"></i>
+            <span id="skillsToolsTitle">Tools &amp; Platforms</span>
+          </h3>
+          <div class="cards-grid tools-grid" id="toolsGrid"></div>
+        </div>
 
-          <article class="skill-category-card">
-            <div class="skill-cat-head">
-              <div class="skill-cat-icon"><i data-lucide="cpu"></i></div>
-              <h3>Data Science</h3>
-            </div>
-            <div class="skill-items">
-              <span class="skill-pill"><i data-lucide="grid"></i> NumPy</span>
-              <span class="skill-pill"><i data-lucide="table-2"></i> Pandas</span>
-              <span class="skill-pill"><i data-lucide="brain-circuit"></i> Machine Learning <span class="skill-note">Scikit-learn (learning)</span></span>
-              <span class="skill-pill"><i data-lucide="bar-chart-3"></i> Data Analysis</span>
-            </div>
-          </article>
-
-          <article class="skill-category-card">
-            <div class="skill-cat-head">
-              <div class="skill-cat-icon"><i data-lucide="wrench"></i></div>
-              <h3>Tools</h3>
-            </div>
-            <div class="skill-items">
-              <span class="skill-pill"><i data-lucide="code"></i> VS Code</span>
-              <span class="skill-pill"><i data-lucide="book-open"></i> Jupyter Notebook</span>
-              <span class="skill-pill"><i data-lucide="compass"></i> Anaconda Navigator</span>
-              <span class="skill-pill"><i data-lucide="git-branch"></i> GitHub</span>
-              <span class="skill-pill"><i data-lucide="bot"></i> Antigravity / AI Tools</span>
-            </div>
-          </article>
+        <!-- Libraries & Frameworks -->
+        <div class="skill-block">
+          <h3 class="skill-block-title">
+            <i data-lucide="layers"></i>
+            <span id="skillsLibsTitle">Libraries &amp; Frameworks</span>
+          </h3>
+          <div class="cards-grid libs-grid" id="libsGrid"></div>
         </div>
       </div>
     </section>
 
-    <!-- ===== PROJECTS SECTION ===== -->
-    <section class="section section-alt" id="projects">
+    <!-- ===== 4. PROJECTS SECTION (3 Featured + Expandable All 9) ===== -->
+    <section class="section" id="projects">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Selected Work</span>
-          <h2 class="section-heading">Ideas transformed into <span class="text-gradient">projects.</span></h2>
+          <span class="section-kicker" id="projectsTag">What I've Built</span>
+          <h2 class="section-heading reveal-clip">
+            <span class="reveal-line">
+              <span id="projectsTitlePrefix">My </span>
+              <span class="text-cyber" id="projectsTitleAccent">Projects</span>
+            </span>
+          </h2>
         </div>
 
         <div class="projects-grid" id="projectsGrid"></div>
+
+        <div class="projects-expand-wrap" id="projectsExpandWrap">
+          <button type="button" class="btn btn-glass btn-magnetic" id="toggleOtherProjectsBtn">
+            <i data-lucide="grid"></i>
+            <span id="toggleOtherProjectsLabel">View My Other Projects</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- ===== AI & DATA SCIENCE VISUALIZATION SECTION ===== -->
-    <section class="section viz-section" id="intelligence">
+    <!-- ===== 5. CERTIFICATES SECTION ===== -->
+    <section class="section section-tinted" id="certificates">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Neural Architecture</span>
-          <h2 class="section-heading">Exploring the intelligence <span class="text-gradient">behind technology.</span></h2>
+          <span class="section-kicker" id="certsTag">Achievements</span>
+          <h2 class="section-heading reveal-clip">
+            <span class="reveal-line">
+              <span id="certsTitlePrefix">My </span>
+              <span class="text-cyber" id="certsTitleAccent">Certificates</span>
+            </span>
+          </h2>
+          <p class="section-sub" id="certsSubtitle"></p>
         </div>
 
-        <div class="viz-layout">
-          <div class="viz-canvas-wrap">
-            <canvas class="viz-canvas" id="networkCanvas" aria-label="Interactive 3D neural network visualization"></canvas>
-            <div class="viz-caption">Move cursor to orbit • Real-time Three.js data streams</div>
-          </div>
-
-          <div class="viz-cards">
-            <article class="viz-card">
-              <div class="viz-card-icon"><i data-lucide="cpu"></i></div>
-              <h3>Artificial Intelligence</h3>
-              <p>Designing systems that reason over inputs, automate repetitive workflows, and assist human decision-making.</p>
-            </article>
-            <article class="viz-card">
-              <div class="viz-card-icon"><i data-lucide="network"></i></div>
-              <h3>Machine Learning</h3>
-              <p>Experimenting with Scikit-learn classification, pattern recognition, and predictive modeling on real datasets.</p>
-            </article>
-            <article class="viz-card">
-              <div class="viz-card-icon"><i data-lucide="bar-chart-2"></i></div>
-              <h3>Data Science</h3>
-              <p>Cleaning raw structured and scraped datasets with NumPy and Pandas to uncover clear, actionable signals.</p>
-            </article>
-            <article class="viz-card">
-              <div class="viz-card-icon"><i data-lucide="lightbulb"></i></div>
-              <h3>Real-world Problem Solving</h3>
-              <p>Applying code across agriculture, healthcare record organization, and automated verification tasks.</p>
-            </article>
-          </div>
-        </div>
+        <div class="certs-grid" id="certsGrid"></div>
       </div>
     </section>
 
-    <!-- ===== EDUCATION SECTION ===== -->
-    <section class="section section-alt" id="education">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Education</span>
-          <h2 class="section-heading">My Learning <span class="text-gradient">Journey.</span></h2>
-        </div>
-
-        <div class="timeline">
-          <article class="timeline-item">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta">Expected Graduation: 2028</p>
-            <h3>B.Tech Artificial Intelligence and Data Science</h3>
-            <p>Currently pursuing 3rd Year — building core foundations in Python programming, SQL databases, data analysis, machine learning, and intelligent web applications.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CONTACT SECTION ===== -->
+    <!-- ===== 6. CONTACT & ENQUIRY SECTION ===== -->
     <section class="section" id="contact">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Get In Touch</span>
-          <h2 class="section-heading">Have an idea? Let's build <span class="text-gradient">something meaningful.</span></h2>
+          <span class="section-kicker" id="contactTag">Enquiry &amp; Connect</span>
+          <h2 class="section-heading reveal-clip">
+            <span class="reveal-line">
+              <span id="contactTitlePrefix">Get In </span>
+              <span class="text-cyber" id="contactTitleAccent">Touch</span>
+            </span>
+          </h2>
+          <p class="section-sub" id="contactSectionSub"></p>
         </div>
 
         <div class="contact-grid">
-          <div>
-            <p class="contact-copy">
-              I'm always interested in exploring new technologies, learning from others, and collaborating on meaningful projects.
-            </p>
-            <div class="contact-links">
-              <a href="mailto:gowthambk2006@gmail.com" class="contact-link-card" id="contactEmailHref">
-                <div class="contact-link-icon"><i data-lucide="mail"></i></div>
-                <div class="contact-link-text">
+          <div class="contact-info-col">
+            <h3 class="contact-heading" id="contactHeading">Let's work together!</h3>
+            <p class="contact-intro" id="contactIntro"></p>
+
+            <div class="contact-cards">
+              <a href="mailto:gowthambk2006@gmail.com" class="contact-card glass-card" id="contactEmailHref">
+                <div class="contact-icon"><i data-lucide="mail"></i></div>
+                <div class="contact-card-meta">
                   <small>Email</small>
                   <span id="contactEmailText">gowthambk2006@gmail.com</span>
                 </div>
+                <i data-lucide="arrow-up-right" class="contact-arrow"></i>
               </a>
-              <a href="https://github.com/GowthamBK-8278" target="_blank" rel="noopener noreferrer" class="contact-link-card" data-social="github">
-                <div class="contact-link-icon"><i data-lucide="github"></i></div>
-                <div class="contact-link-text">
+
+              <a href="tel:+919514068278" class="contact-card glass-card" id="contactPhoneHref">
+                <div class="contact-icon"><i data-lucide="phone"></i></div>
+                <div class="contact-card-meta">
+                  <small>Phone / WhatsApp</small>
+                  <span id="contactPhoneText">+91 95140 68278</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="contact-arrow"></i>
+              </a>
+
+              <a href="https://github.com/GowthamBK-8278" target="_blank" rel="noopener noreferrer" class="contact-card glass-card" id="contactGithubHref">
+                <div class="contact-icon"><i data-lucide="github"></i></div>
+                <div class="contact-card-meta">
                   <small>GitHub</small>
-                  <span>GowthamBK-8278</span>
+                  <span id="contactGithubText">GowthamBK-8278</span>
                 </div>
+                <i data-lucide="arrow-up-right" class="contact-arrow"></i>
               </a>
-              <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank" rel="noopener noreferrer" class="contact-link-card" data-social="linkedin">
-                <div class="contact-link-icon"><i data-lucide="linkedin"></i></div>
-                <div class="contact-link-text">
+
+              <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank" rel="noopener noreferrer" class="contact-card glass-card" id="contactLinkedinHref">
+                <div class="contact-icon"><i data-lucide="linkedin"></i></div>
+                <div class="contact-card-meta">
                   <small>LinkedIn</small>
-                  <span>B. Gowtham</span>
+                  <span id="contactLinkedinText">B. Gowtham</span>
                 </div>
+                <i data-lucide="arrow-up-right" class="contact-arrow"></i>
               </a>
             </div>
           </div>
 
-          <form class="contact-form" id="contactForm" novalidate>
+          <form class="contact-form glass-card" id="contactForm" novalidate>
             <div class="form-row">
               <div class="form-field">
-                <label for="contactName">Name</label>
-                <input type="text" id="contactName" name="name" placeholder="Your name" required />
+                <label for="contactName">Your Name</label>
+                <input type="text" id="contactName" name="name" placeholder="Enter your name" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
               <div class="form-field">
-                <label for="contactEmail">Email</label>
+                <label for="contactEmail">Your Email</label>
                 <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
                 <span class="field-error" aria-live="polite"></span>
               </div>
             </div>
-            <div class="form-field">
-              <label for="contactSubject">Subject</label>
-              <input type="text" id="contactSubject" name="subject" placeholder="Project collaboration, internship, or enquiry" required />
-              <span class="field-error" aria-live="polite"></span>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contactPhone">Phone (Optional)</label>
+                <input type="tel" id="contactPhone" name="phone" placeholder="+91 98765 43210" />
+              </div>
+              <div class="form-field">
+                <label for="contactType">Enquiry Type</label>
+                <select id="contactType" name="enquiryType"></select>
+              </div>
             </div>
+
             <div class="form-field">
               <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about your idea..." required></textarea>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Tell me about your project, role, or analytics idea..." required></textarea>
               <span class="field-error" aria-live="polite"></span>
             </div>
-            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+
+            <button type="submit" class="btn btn-primary btn-magnetic" id="contactSubmitBtn">
               <i data-lucide="send"></i>
-              <span>Send Message</span>
+              <span id="contactSubmitLabel">Send Enquiry</span>
             </button>
+
             <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -347,19 +342,17 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>Gowtham.</strong>
-        <span>AI &amp; Data Science Developer</span>
+        <strong id="footerBrandName">Gowtham.B</strong>
+        <span>AI &amp; Data Science &bull; Analytics</span>
       </div>
 
-      <p class="footer-quote">
-        Designed with curiosity. Built with code. &copy; <span id="currentYear"></span>
-      </p>
+      <p class="footer-copy" id="footerCopyText">Designed &amp; Built by Gowtham.B &copy; 2026</p>
 
-      <div class="footer-right">
-        <a href="https://github.com/GowthamBK-8278" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" aria-label="GitHub" data-social="github">
+      <div class="footer-actions">
+        <a href="https://github.com/GowthamBK-8278" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" id="footerGithubHref" aria-label="GitHub">
           <i data-lucide="github"></i>
         </a>
-        <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" aria-label="LinkedIn" data-social="linkedin">
+        <a href="https://www.linkedin.com/in/b-gowtham-76a63a379/" target="_blank" rel="noopener noreferrer" class="footer-icon-btn" id="footerLinkedinHref" aria-label="LinkedIn">
           <i data-lucide="linkedin"></i>
         </a>
         <button type="button" class="footer-icon-btn" id="backToTopBtn" aria-label="Back to top" title="Back to top">
@@ -371,7 +364,7 @@
 
   <!-- ===== PROJECT DETAILS MODAL ===== -->
   <div class="modal-overlay" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
+    <div class="modal-card glass-card">
       <div class="modal-media">
         <img id="modalImg" src="" alt="" />
         <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close project details">
@@ -379,21 +372,46 @@
         </button>
       </div>
       <div class="modal-body">
-        <span class="section-kicker" id="modalNum">Project 01</span>
+        <span class="section-kicker" id="modalSubtitle">Project Subtitle</span>
         <h3 id="modalTitle">Project Title</h3>
         <p id="modalDesc"></p>
         <div class="project-tags" id="modalTags"></div>
-        <ul class="modal-highlights" id="modalHighlights"></ul>
-        <div class="project-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="modalGithub">
-            <i data-lucide="github"></i> View on GitHub
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="modalCodeHref">
+            <i data-lucide="github"></i>
+            <span id="modalCodeBtnText">View Code</span>
           </a>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- ===== CERTIFICATE LIGHTBOX MODAL ===== -->
+  <div class="modal-overlay" id="certLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card glass-card">
+      <button type="button" class="modal-close" id="lightboxCloseBtn" aria-label="Close certificate preview">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <span class="cert-date-pill" id="lightboxDate"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxIssuer"></p>
+      </div>
+    </div>
+  </div>
+
   <script src="config.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script defer src="js/vendor/three.min.js"></script>
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/vendor/lenis.min.js"></script>
+  <script defer src="js/vendor/lucide.min.js"></script>
+  <script defer src="js/three-scene.js"></script>
+  <script defer src="js/smooth-scroll.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 </html>

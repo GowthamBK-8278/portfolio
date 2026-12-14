@@ -1,15 +1,51 @@
 /* ==========================================================================
-   ANIMATIONS & MOTION UTILITIES
+   NEON CYBERPUNK — KEYFRAMES & MOTION UTILITIES
    ========================================================================== */
 
-@keyframes pulseGlow {
+@keyframes cyberGridScroll {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 0 62px, 0 62px;
+  }
+}
+
+@keyframes pulseDot {
   0%, 100% {
     transform: scale(1);
     opacity: 1;
   }
   50% {
-    transform: scale(1.35);
+    transform: scale(1.38);
     opacity: 0.6;
+  }
+}
+
+@keyframes caretBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes floatPortrait {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes spinOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }
 
@@ -24,28 +60,6 @@
   }
 }
 
-@keyframes subtleFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.status-dot {
-  animation: pulseGlow 2.2s ease-in-out infinite;
-}
-
-.scroll-line {
-  animation: scrollBounce 2.2s ease-in-out infinite;
-}
-
-.about-portrait {
-  animation: subtleFloat 5.5s ease-in-out infinite;
-}
-
-/* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
